@@ -1,0 +1,734 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[unicode,
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Boson-Fermion Supersymmetric (d -> -d) 4F3 Racah Partial-Transpose Duality and Exact Fermionic Entanglement Geometry},
+  pdfauthor={Lluis Eriksson}
+]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}{Open Problem}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Neg}{\mathcal{N}}
+\newcommand{\ER}{E_{\mathrm{R,PPT}}}
+\newcommand{\Dmax}{D_{\max}^{\mathrm{PPT}}}
+\newcommand{\hyp}[2]{{}_{#1}F_{#2}}
+
+\title{\textbf{Boson--Fermion Supersymmetric ($d \mapsto -d$) ${}_4F_3$ Racah Partial-Transpose Duality,\\
+Exact Compact $\mathfrak{su}(2)$ Fermionic Entanglement Geometry on $\mathcal{D}(\Lambda^k(\mathbb{C}^d))$,\\
+Universal PPT Collapse with Cut-Reversal and $k - r = 5$ Channel Transition,\\
+and the Exact $(4,2)$ Four-Metric vs.\ Water-Filling Dichotomy}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher\\
+\small AIRR Working Paper \texttt{ARR-2026-4BE8FD7SB68DC9Q1} (\texttt{v1})}
+
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish an exact supersymmetric ($d \mapsto -d$) algebraic duality governing the partial transpose across arbitrary particle bipartitions $r \mid (k-r)$ ($1 \le r \le \lfloor k/2 \rfloor$) between the $k$-fermion antisymmetric subspace $\Lambda^k(\C^d) \subset \Lambda^r(\C^d) \otimes \Lambda^{k-r}(\C^d)$ and the $k$-boson symmetric subspace $\Sym^k(\C^d) \subset \Sym^r(\C^d) \otimes \Sym^{k-r}(\C^d)$, and use it to solve the global positive-partial-transpose (PPT) entanglement geometry of $\mathcal{D}(\Lambda^k(\C^d))$ in closed form.
+First, introducing the fermionic pair-annihilation operator $F = \sum_{i=0}^{d-1} c_i^{(A)} c_i^{(B)}$ generating a compact $\mathfrak{su}(2)$ algebra $[F, F^\dagger] = (d - N_A - N_B)I$ and the one-fermion exchange operator $E$, we prove the exact operator identities $E^{T_A} = F^\dagger F$ and $\binom{k}{r} P_{\Lambda^k}^{T_A} = \sum_{j=0}^r \frac{(-1)^j}{(j!)^2} (F^\dagger)^j F^j$.
+Diagonalizing the two multiplicity-free $\mathrm{U}(d)$-decompositions $\Lambda^r \otimes \Lambda^{k-r} = \bigoplus_{\ell=0}^r V_{(2^\ell, 1^{k-2\ell})}$ and $(\Lambda^r)^* \otimes \Lambda^{k-r} = \bigoplus_{j=0}^r W_j$, we derive the universal ${}_4F_3(1)$ Racah partial-transpose transition matrix $M_{j,\ell}^{\mathrm{ferm}}(d,k,r)$ and prove that negative-dimension analytic continuation $d \mapsto -d$ produces the exact bosonic transition matrix $M_{j,\ell}^{\mathrm{bos}}(d,k,r)$ on $\Sym^r \otimes \Sym^{k-r}$ alongside $d_\ell^{\mathrm{ferm}}(-d) = (-1)^k d_\ell^{\mathrm{bos}}(d)$.
+Via Pfaff--Saalsch\"utz summation, $V_{(2^r, 1^{k-2r})}$ ($\ell = r$) is the \emph{unique} PPT irreducible representation in $\Lambda^r \otimes \Lambda^{k-r}$, dual to $\Sym^k$ ($\ell = 0$) in $\Sym^r \otimes \Sym^{k-r}$.
+Second, we prove a universal fermionic No-PPT theorem on $\mathcal{D}(\Lambda^k(\C^d))$ with exact minimax negative eigenvalue ceiling (attained at the largest odd channel $j_* = 2\lfloor(r-1)/2\rfloor + 1$), exact minimum trace-norm negativity (collapsing to $\Neg_1 = \frac{k-1}{d-k+2}$ and $\Neg_r(k,k) = \frac{\binom{k}{r}-1}{2}$), and exact Werner depolarization thresholds $t_{\PPT}(d,k,r)$.
+Third, we prove that three distinct entanglement measures---$\ER$, $\Dmax$, and $\dist_1(\cdot, \PPT_r)$---collapse simultaneously with zero $D_1$--$D_\infty$ gap to the single exact linear-programming invariant $p_0^{\max}(d,k,r)$, which we determine completely in closed form for all $(d,k)$ at $r = 1$ ($1/k$), $r = 2$ ($\frac{d-k+2}{(k-1)d}$, exhibiting a sharp cut-reversal transition at $d > k(k-2)$), and $r = 3$ (all three phases, including an exact $j=3$ channel transition for $k \ge 8$ and $d > \frac{(k-3)(k-4)}{k-7}$).
+For general $r \ge 3$, the $j=3$ channel overtakes $j=1$ if and only if $k - r \ge 5$ above the exact quadratic boundary $Q_{k,r}(d) > 0$, which factors universally on the critical line $k = r + 5$ as $Q_{r+5,r}(d) = 6(d-r)(d-r-17)$ ($d_c = r+18$).
+Fourth, we resolve the Hilbert--Schmidt distance to $\PPT_2$ and prove a sharp dichotomy governed by a single shifted cubic polynomial $P(5+u,6+u+v) \ge 36 > 0$: unconstrained water-filling is exact if and only if $(k,r)=(4,2)$ (all $d \ge 4$) or $d = k$, whereas for all $k \ge 5$ and $d \ge k+1$ the unique two-irrep state $\sigma^*(d,k,2)$ simultaneously minimizes all four entanglement metrics ($\ER$, $\Dmax$, $\dist_1$, and $\dist_{\mathrm{HS}}$).
+All results are backed by a 5-layer verification stack including an AST-pure exact-$\Q/\Z$ verifier (16/16 checks, zero floats) and 36 zero-import constructive Lean~4.36.0 theorems.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+Understanding the entanglement geometry of indistinguishable particles is a central problem at the intersection of quantum information theory, representation theory, and mathematical physics~\cite{Schliemann2001,Eckert2002,Christandl2012,Harrow2013,AubrunSzarek2017}.
+For a composite system of $k$ identical particles sharing a $d$-dimensional single-particle Hilbert space $\C^d$, quantum statistics confines the physical state space either to the totally symmetric (bosonic) subspace $\Sym^k(\C^d)$ or to the totally antisymmetric (fermionic) subspace $\Lambda^k(\C^d)$ ($d \ge k$).
+When the $k$ particles are partitioned across an arbitrary $r \mid (k-r)$ bipartition ($1 \le r \le \lfloor k/2 \rfloor$), the embedding $\Lambda^k(\C^d) \hookrightarrow \Lambda^r(\C^d) \otimes \Lambda^{k-r}(\C^d)$ (respectively, $\Sym^k(\C^d) \hookrightarrow \Sym^r(\C^d) \otimes \Sym^{k-r}(\C^d)$) equips every physical state $\rho$ with a well-defined partial transpose $\rho^{T_A}$ and the corresponding positive-partial-transpose (PPT) cone $\PPT_r$~\cite{Peres1996,Horodecki1996,Rains2001,VidalWerner2002}.
+
+In the bosonic sector, the totally symmetric subspace carries a rich non-compact $\mathfrak{su}(1,1)$ duality under partial transposition: the isotropic projector $P_{\Sym^k}$ itself is strictly PPT across every cut, enabling exact $\mathfrak{su}(1,1)$ Jacobi--Pieri partial-transpose spectra, universal PPT balls, and exact $\mathcal{O}(d^{-r})$ radical laws~\cite{Eriksson2026C33,Eriksson2026C34}.
+In stark contrast, the antisymmetric subspace $\Lambda^k(\C^d)$ is the prototypical reservoir of \emph{unavoidable} entanglement: at $k=2$, Christandl, Schuch, and Winter~\cite{Christandl2012} analyzed the entanglement of the antisymmetric Werner state~\cite{Werner1989} on $\Lambda^2(\C^d) \subset \C^d \otimes \C^d$, and Audenaert et al.~\cite{Audenaert2001} computed its asymptotic relative entropy of entanglement.
+Yet beyond $k=2$ ($r=1$), the exact partial-transpose spectral calculus, the global PPT entanglement geometry across all $r \mid (k-r)$ cuts, the exact relationship between bosonic and fermionic partial-transpose transition matrices, and the competition between trace-norm, relative-entropy, and Hilbert--Schmidt PPT projections have remained open.
+
+In this paper we resolve all four problems simultaneously by uncovering a single organizing algebraic principle: \emph{boson--fermion negative-dimension ($d \mapsto -d$) supersymmetric duality}~\cite{Mkrtchyan1981,Cvitanovic1982} lifted directly to the Racah ${}_4F_3(1)$ partial-transpose operator algebra on $\mathrm{U}(d)$-invariant bipartite states.
+Our four main contributions are summarized below:
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Exact Compact $\mathfrak{su}(2)$ Calculus, ${}_4F_3$ Racah Partial-Transpose Matrix, and Boson--Fermion $d \mapsto -d$ Duality (Theorem~\ref{thm:racah_duality}):}
+  We prove $E^{T_A} = F^\dagger F$ and $\binom{k}{r} P_{\Lambda^k}^{T_A} = \sum_{j=0}^r \frac{(-1)^j}{(j!)^2} (F^\dagger)^j F^j$ on $\Lambda^r(\C^d) \otimes \Lambda^{k-r}(\C^d)$.
+  Both the primal sum $\bigoplus_{\ell=0}^r V_{(2^\ell, 1^{k-2\ell})}$ and the partial-transpose sum $\bigoplus_{j=0}^r W_j$ are multiplicity-free; the exact transition matrix $M^{\mathrm{ferm}}(d,k,r)$ defined by $Q_\ell^{T_A} = \sum_{j=0}^r M_{j,\ell}^{\mathrm{ferm}}\,\Pi_j$ is a terminating balanced ${}_4F_3(1)$ Racah polynomial.
+  Analytic continuation $d \mapsto -d$ maps $M_{j,\ell}^{\mathrm{ferm}}(d,k,r)$ \emph{identically} onto the bosonic transition matrix $M_{j,\ell}^{\mathrm{bos}}(d,k,r)$ on $\Sym^r \otimes \Sym^{k-r}$ while exchanging Weyl dimensions and $\mathfrak{su}(2)/\mathfrak{su}(1,1)$ multiplicities up to $(-1)^k$.
+  Pfaff--Saalsch\"utz summation immediately yields a striking \emph{Unique PPT-Irrep Duality}: $V_{(2^r, 1^{k-2r})}$ ($\ell = r$) is the unique PPT irrep in $\Lambda^r \otimes \Lambda^{k-r}$, dual to $\Sym^k$ ($\ell = 0$) in $\Sym^r \otimes \Sym^{k-r}$.
+
+  \item \textbf{Universal Fermionic No-PPT Theorem, Minimax Negative Eigenvalue, Minimum Negativity, and Depolarization Thresholds (Theorem~\ref{thm:noppt_negativity}):}
+  Using $\mathrm{U}(d)$-twirling, concavity of $\lambda_{\min}(\cdot^{T_A})$, and convexity of the trace-norm negativity $\Neg_r$, we prove that the isotropic fermionic state $\rho_{\mathrm{iso}}(\Lambda^k(\C^d)) = Q_0 / \binom{d}{k}$ achieves the universal extremum over \emph{all} $\rho \in \mathcal{D}(\Lambda^k(\C^d))$: every $k$-fermion state is strictly NPT across every cut $r \mid (k-r)$, with exact minimax negative eigenvalue attained at the largest odd channel $j_* = 2\lfloor(r-1)/2\rfloor + 1$, exact minimum negativity $\Neg_r(\rho_{\mathrm{iso}}(\Lambda^k))$ (collapsing to $\frac{k-1}{d-k+2}$ at $r=1$ and $\frac{\binom{k}{r}-1}{2}$ at $d=k$), and exact Werner depolarization threshold $t_{\PPT}(d,k,r)$.
+
+  \item \textbf{Universal PPT Entanglement Collapse, Exact $r=1,2,3$ Phase Diagrams, Cut-Reversal, and $k-r=5$ Channel Transition (Theorem~\ref{thm:ppt_collapse}):}
+  Three distinct PPT entanglement measures---$\ER$, $\Dmax$~\cite{Datta2009}, and $\dist_1(\cdot, \PPT_r)$---collapse simultaneously with \emph{zero} $D_1$--$D_\infty$ gap to the single exact linear-programming invariant $p_0^{\max}(d,k,r) = \max_{\sigma \in \PPT_r} \Tr(Q_0 \sigma)$.
+  We prove complete all-$(d,k)$ closed forms for $r = 1$ ($p_0^{\max} = 1/k$, completely $d$-independent!), $r = 2$ ($p_0^{\max} = \frac{d-k+2}{(k-1)d}$, revealing a sharp \emph{cut-reversal transition} at $d > k(k-2)$ where the $2|(k-2)$ cut becomes strictly less PPT-entangled than the $1|(k-1)$ cut), and $r = 3$ (all three phases across every $d \ge k \ge 6$).
+  For general $r \ge 3$, we discover an exact finite-$d$ $\mathfrak{su}(2)$ channel phase transition governed by the quadratic polynomial $Q_{k,r}(d)$: the odd channel $j = 3$ overtakes $j = 1$ if and only if $k - r \ge 5$, factoring universally on the critical line $k = r + 5$ into $Q_{r+5,r}(d) = 6(d-r)(d-r-17)$ with exact critical dimension $d_c(r+5,r) = r + 18$.
+
+  \item \textbf{Exact Hilbert--Schmidt Distance and the $(4,2)$ Four-Metric vs.\ Water-Filling Dichotomy (Theorem~\ref{thm:hs_dichotomy}):}
+  For $r = 1$ (all $d \ge k$) and $d = k$ (all $k, r$), unconstrained partial-transpose water-filling is globally exact, yielding $\dist_{\mathrm{HS}}(\rho_{\mathrm{iso}}(\Lambda^k), \PPT_r)^2 = \frac{\binom{k}{r}-1}{\binom{k}{r}+1}$ at $d=k$.
+  At $r = 2$, however, primal positive-semidefiniteness creates a razor-sharp dichotomy controlled by a single symmetric cubic polynomial $P(k,d)$ satisfying $P(4,d) \equiv -8$, $P(k,k) \equiv -8$, and $P(5+u, 6+u+v) \ge 36 > 0$ for all $u, v \ge 0$: unconstrained interior water-filling ($p_1 > 0$) is globally exact \emph{if and only if} $(k,r)=(4,2)$ (all $d \ge 4$) or $d = k$, whereas for \emph{every} $k \ge 5$ and $d \ge k + 1$, the exact same two-irrep state $\sigma^*(d,k,2)$ simultaneously minimizes all four entanglement metrics ($\ER$, $\Dmax$, $\dist_1$, and $\dist_{\mathrm{HS}}$)!
+\end{enumerate}
+
+\section{Exact Compact \texorpdfstring{$\mathfrak{su}(2)$}{su(2)} Calculus, \texorpdfstring{${}_4F_3$}{4F3} Racah Transition Matrix, and Boson--Fermion \texorpdfstring{$d \mapsto -d$}{d -> -d} Duality}
+\label{sec:racah}
+
+Fix integers $1 \le r \le \lfloor k/2 \rfloor$ and $d \ge k$, and let $\mathcal{H}_A = \Lambda^r(\C^d)$ and $\mathcal{H}_B = \Lambda^{k-r}(\C^d)$ with dimensions $n_A = \binom{d}{r}$ and $n_B = \binom{d}{k-r}$.
+Equip $\mathcal{H}_A \otimes \mathcal{H}_B$ with orthonormal Slater basis states $|S_A\rangle \otimes |S_B\rangle$ indexed by strictly increasing subsets $S_A \subset \{0,\dots,d-1\}$ of size $r$ and $S_B$ of size $k-r$, and let $c_i^{(A)}, c_i^{(B)}$ be the corresponding fermionic annihilation operators acting on the $A$ and $B$ tensor factors (with standard Jordan--Wigner anticommutation $\{c_i^{(A)}, c_j^{(A)\dagger}\} = \delta_{ij}$, $\{c_i^{(B)}, c_j^{(B)\dagger}\} = \delta_{ij}$, and $\{c_i^{(A)}, c_j^{(B)}\} = 0$).
+
+Define the \emph{fermionic pair-annihilation operator} $F$ and the \emph{one-fermion exchange operator} $E$ on $\mathcal{H}_A \otimes \mathcal{H}_B$ by
+\begin{equation}
+  F \;:=\; \sum_{i=0}^{d-1} c_i^{(A)} c_i^{(B)},
+  \qquad
+  E \;:=\; \sum_{i,j=0}^{d-1} \bigl(c_i^{(A)\dagger} c_j^{(A)}\bigr) \bigl(c_j^{(B)\dagger} c_i^{(B)}\bigr).
+\end{equation}
+Let $N_A = \sum_{i=0}^{d-1} c_i^{(A)\dagger} c_i^{(A)}$ and $N_B = \sum_{i=0}^{d-1} c_i^{(B)\dagger} c_i^{(B)}$ denote the particle-number operators on $A$ and $B$.
+By the canonical anticommutation relations, $F$, $F^\dagger$, and $H := \frac{1}{2}(N_A + N_B - d)$ satisfy the \emph{compact} $\mathfrak{su}(2)$ commutation relations
+\begin{equation}
+  [F, F^\dagger] = (d - N_A - N_B) I = -2H,
+  \qquad
+  [H, F^\dagger] = F^\dagger,
+  \qquad
+  [H, F] = -F.
+  \label{eq:su2_comm}
+\end{equation}
+Compare this with the bosonic pair-annihilation operator $B = \sum_{i=0}^{d-1} a_i^{(A)} a_i^{(B)}$ on $\Sym^r(\C^d) \otimes \Sym^{k-r}(\C^d)$~\cite{Eriksson2026C33}, which satisfies the \emph{non-compact} $\mathfrak{su}(1,1)$ relation $[B, B^\dagger] = (d + N_A + N_B) I$: passing from bosons to fermions replaces $d \mapsto -d$ and reverses the sign of the Cartan generator!
+
+By Pieri's rule~\cite{FultonHarris1991}, the diagonal $\mathrm{U}(d)$-action $U \mapsto U^{\otimes r} \otimes U^{\otimes (k-r)}$ on $\Lambda^r(\C^d) \otimes \Lambda^{k-r}(\C^d)$ is \emph{multiplicity-free}:
+\begin{align}
+  \Lambda^r(\C^d) \otimes \Lambda^{k-r}(\C^d)
+  &\;=\; \bigoplus_{\ell=0}^r V_{(2^\ell, 1^{k-2\ell})}, \nonumber\\
+  d_\ell(d, k) := \dim V_{(2^\ell, 1^{k-2\ell})}
+  &\;=\; \frac{k - 2\ell + 1}{d + 1} \binom{d + 1}{\ell} \binom{d + 1}{k - \ell + 1},
+  \label{eq:primal_decomp}
+\end{align}
+where $V_{(1^k)} = \Lambda^k(\C^d)$ is the $\ell = 0$ isotypic component with orthogonal projector $Q_0 = P_{\Lambda^k(\C^d)}$ and dimension $d_0 = \binom{d}{k}$, and $Q_\ell$ denotes the orthogonal projector onto $V_{(2^\ell, 1^{k-2\ell})}$.
+Note that every Young diagram $(2^\ell, 1^{k-2\ell})$ has $k - \ell \le k \le d$ rows, so $d_\ell(d,k) \ge 1$ strictly for every $0 \le \ell \le r$ and every $d \ge k$ (including the boundary $d = k$).
+
+Under partial transposition on subsystem $A$, the covariance group switches to the mixed action $U \mapsto \overline{U}^{\otimes r} \otimes U^{\otimes (k-r)}$ on $(\Lambda^r(\C^d))^* \otimes \Lambda^{k-r}(\C^d)$.
+By~\eqref{eq:su2_comm}, the operator $F^\dagger F$ commutes with $\overline{U}^{\otimes r} \otimes U^{\otimes (k-r)}$ and decomposes the space into $r + 1$ irreducible $\mathrm{U}(d)$-representations (equivalently, $\mathfrak{su}(2)$ highest-weight sectors indexed by the number $j \in \{0,\dots,r\}$ of contracted pairs):
+\begin{align}
+  (\Lambda^r(\C^d))^* \otimes \Lambda^{k-r}(\C^d)
+  &\;=\; \bigoplus_{j=0}^r W_j, \nonumber\\
+  m_j(d, k, r) := \dim W_j
+  &\;=\; \binom{d}{r - j}\binom{d}{k - r - j} - \binom{d}{r - j - 1}\binom{d}{k - r - j - 1},
+  \label{eq:pt_decomp}
+\end{align}
+with $\binom{d}{-1} := 0$ and orthogonal projectors $\Pi_j$ onto $W_j$.
+Both algebras $\mathcal{A} = \mathrm{span}\{Q_\ell\}_{\ell=0}^r$ and $\mathcal{A}^{T_A} = \mathrm{span}\{\Pi_j\}_{j=0}^r$ are $(r+1)$-dimensional commutative $C^*$-algebras, and the partial transpose is a linear involution $T_A : \mathcal{A} \to \mathcal{A}^{T_A}$ encoded by the $(r+1) \times (r+1)$ transition matrix $M^{\mathrm{ferm}}(d,k,r)$ defined by
+\begin{equation}
+  Q_\ell^{T_A} \;=\; \sum_{j=0}^r M_{j,\ell}^{\mathrm{ferm}}(d, k, r)\,\Pi_j
+  \qquad (0 \le \ell \le r).
+  \label{eq:M_def}
+\end{equation}
+
+\begin{theorem}[Compact $\mathfrak{su}(2)$ Operator Calculus, ${}_4F_3$ Racah Transition Matrix, Boson--Fermion $d \mapsto -d$ Duality, and Unique PPT-Irrep Duality]
+\label{thm:racah_duality}
+Let $1 \le r \le \lfloor k/2 \rfloor$ and $d \ge k$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=3pt]
+  \item \textbf{Exact Operator Identities and Spectral Separation:} On $\Lambda^r(\C^d) \otimes \Lambda^{k-r}(\C^d)$,
+  \begin{equation}
+    E^{T_A} \;=\; F^\dagger F,
+    \qquad
+    \binom{k}{r} P_{\Lambda^k(\C^d)}^{T_A}
+    \;=\; \sum_{j=0}^r \frac{(-1)^j}{(j!)^2}\,(F^\dagger)^j F^j.
+    \label{eq:exact_op_ids}
+  \end{equation}
+  Moreover, $E$ acts on $V_{(2^\ell, 1^{k-2\ell})}$ as the scalar $e_\ell = \ell(k - \ell + 1) - r(k - r)$ (strictly increasing in $\ell \in \{0,\dots,r\}$), while $F^\dagger F$ acts on $W_j$ as $\mu_j = j(d - k + j + 1)$ (strictly increasing in $j \in \{0,\dots,r\}$).
+  Consequently, the eigenvalues of $P_{\Lambda^k(\C^d)}^{T_A}$ on $W_j$ are given by the alternating signed Pascal--Pieri law
+  \begin{equation}
+    \lambda_j^{\mathrm{ferm}}(d, k, r) \;=\; M_{j,0}^{\mathrm{ferm}}(d, k, r) \;=\; \frac{(-1)^j}{\binom{k}{r}} \binom{d - k + j}{j}
+    \qquad (0 \le j \le r).
+    \label{eq:pascal_pieri}
+  \end{equation}
+
+  \item \textbf{Universal ${}_4F_3(1)$ Racah Transition Matrix:} For all $0 \le j, \ell \le r$,
+  \begin{equation}
+    M_{j,\ell}^{\mathrm{ferm}}(d, k, r)
+    \;=\; (-1)^j \frac{f^{(2^\ell, 1^{k-2\ell})}}{\binom{k}{r}} \binom{d - k + j}{j}\;
+    \hyp{4}{3}\!\left(\begin{matrix} -j,\; d - k + j + 1,\; -\ell,\; \ell - k - 1 \\ -r,\; -(k - r),\; d - k + 1 \end{matrix};\; 1\right),
+    \label{eq:racah_matrix}
+  \end{equation}
+  where $f^{(2^\ell, 1^{k-2\ell})} = \frac{k - 2\ell + 1}{k - \ell + 1}\binom{k}{\ell}$ is the symmetric-group dimension of $(2^\ell, 1^{k-2\ell})$.
+  The matrix $M^{\mathrm{ferm}}$ has unit row sums $\sum_{\ell=0}^r M_{j,\ell}^{\mathrm{ferm}} = 1$, $d$-independent top row $M_{0,\ell}^{\mathrm{ferm}} = f^{(2^\ell, 1^{k-2\ell})}/\binom{k}{r}$, and satisfies the exact weighted orthogonality/involution identity
+  \begin{equation}
+    \sum_{\ell=0}^r \frac{M_{j_1,\ell}^{\mathrm{ferm}}\, M_{j_2,\ell}^{\mathrm{ferm}}}{d_\ell(d,k)} \;=\; \frac{\delta_{j_1, j_2}}{m_{j_1}(d,k,r)},
+    \qquad
+    \Pi_j^{T_A} \;=\; \sum_{\ell=0}^r \frac{m_j(d,k,r)}{d_\ell(d,k)} M_{j,\ell}^{\mathrm{ferm}}\, Q_\ell.
+    \label{eq:involution}
+  \end{equation}
+
+  \item \textbf{Exact Boson--Fermion Supersymmetric ($d \mapsto -d$) Duality:} Let $M_{j,\ell}^{\mathrm{bos}}(d,k,r)$ be the partial-transpose transition matrix from $\Sym^r(\C^d) \otimes \Sym^{k-r}(\C^d) = \bigoplus_{\ell=0}^r V_{(k-\ell,\ell)}$ to $(\Sym^r(\C^d))^* \otimes \Sym^{k-r}(\C^d) = \bigoplus_{j=0}^r W_j^{\mathrm{bos}}$ ($d \ge 2$). Viewing~\eqref{eq:racah_matrix},~\eqref{eq:primal_decomp}, and~\eqref{eq:pt_decomp} as polynomials/rational functions in $d$, negative-dimension continuation $d \mapsto -d$ gives the exact identities
+  \begin{align}
+    M_{j,\ell}^{\mathrm{bos}}(d, k, r) &= M_{j,\ell}^{\mathrm{ferm}}(-d, k, r), \nonumber\\
+    d_\ell^{\mathrm{ferm}}(-d, k) &= (-1)^k d_\ell^{\mathrm{bos}}(d, k),
+    \qquad
+    m_j^{\mathrm{ferm}}(-d, k, r) = (-1)^k m_j^{\mathrm{bos}}(d, k, r).
+    \label{eq:bf_duality}
+  \end{align}
+
+  \item \textbf{Unique PPT-Irrep Duality via Pfaff--Saalsch\"utz Summation:} At $\ell = r$, the ${}_4F_3(1)$ in~\eqref{eq:racah_matrix} terminates as a $1$-balanced ${}_3F_2(1)$ and sums identically to
+  \begin{equation}
+    M_{j,r}^{\mathrm{ferm}}(d, k, r) \;=\; \frac{f^{(2^r, 1^{k-2r})}}{\binom{k}{r}} \cdot \frac{\binom{d - r + 1 + j}{j}}{\binom{k - r}{j}} \;>\; 0
+    \qquad \forall\, 0 \le j \le r.
+    \label{eq:pfaff_ferm}
+  \end{equation}
+  Conversely, for every $0 \le \ell < r$, $M_{j,\ell}^{\mathrm{ferm}}(d,k,r)$ attains a strictly negative entry.
+  Hence $V_{(2^r, 1^{k-2r})}$ ($\ell = r$) is the \emph{unique} PPT irreducible representation in $\Lambda^r(\C^d) \otimes \Lambda^{k-r}(\C^d)$.
+  Under $d \mapsto -d$, the bosonic column $\ell = 0$ collapses to $M_{j,0}^{\mathrm{bos}}(d,k,r) = \binom{d+k-1}{j}/\binom{k}{r} > 0$, while every $\ell > 0$ is strictly NPT, making $\Sym^k(\C^d)$ ($\ell = 0$) the \emph{unique} PPT irrep in $\Sym^r(\C^d) \otimes \Sym^{k-r}(\C^d)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} Let $|S_A\rangle \otimes |S_B\rangle$ and $|T_A\rangle \otimes |T_B\rangle$ be Slater basis states.
+For $E = \sum_{i,j} (c_i^{(A)\dagger} c_j^{(A)}) (c_j^{(B)\dagger} c_i^{(B)})$, applying partial transposition on subsystem $A$ replaces $(c_i^{(A)\dagger} c_j^{(A)})^T = c_j^{(A)\dagger} c_i^{(A)}$ (since $c_m^{(A)}$ is real in the Slater basis).
+Reordering the anticommuting operators within each factor using $\{c_j^{(A)\dagger}, c_i^{(B)}\} = 0$ yields
+\[
+  E^{T_A} \;=\; \sum_{i,j=0}^{d-1} \bigl(c_j^{(A)\dagger} c_i^{(A)}\bigr) \bigl(c_j^{(B)\dagger} c_i^{(B)}\bigr)
+  \;=\; \sum_{j=0}^{d-1} c_j^{(B)\dagger} c_j^{(A)\dagger} \sum_{i=0}^{d-1} c_i^{(A)} c_i^{(B)}
+  \;=\; F^\dagger F.
+\]
+For the projector $P_{\Lambda^k(\C^d)}$, note that on disjoint subsets $|S_A| = r$, $|S_B| = k-r$, the matrix element $\langle S_A, S_B | \binom{k}{r} P_{\Lambda^k} | T_A, T_B \rangle$ is nonzero iff $S_A \cap S_B = \emptyset$, $T_A \cap T_B = \emptyset$, and $S_A \cup S_B = T_A \cup T_B$, in which case it equals the relative permutation sign $\varepsilon(S_A, S_B)\varepsilon(T_A, T_B)$.
+Under $T_A$, the condition becomes $T_A \cap S_B = \emptyset$, $S_A \cap T_B = \emptyset$, and $T_A \cup S_B = S_A \cup T_B$, which is equivalent to $T_A \setminus S_A = T_B \setminus S_B$ and $S_A \setminus T_A = S_B \setminus T_B$ (identical shared modes exchanged as pairs).
+Expanding the inclusion--exclusion indicator $\mathbf{1}_{T_A \cap S_B = \emptyset}$ on the shared modes via Möbius inversion on the Boolean lattice of subsets $J \subseteq S_A \cap S_B$ (with $j = |J|$ pairs annihilated by $F^j$ and recreated by $(F^\dagger)^j$, divided by $(j!)^2$ for the $j!$ orderings of $J$ in both factors) yields $\binom{k}{r} P_{\Lambda^k}^{T_A} = \sum_{j=0}^r \frac{(-1)^j}{(j!)^2} (F^\dagger)^j F^j$.
+
+On the irreducible $\mathfrak{su}(2)$-module generated by a lowest-weight vector $v_0 \in \ker F$ in $(\Lambda^{r-j})^* \otimes \Lambda^{k-r-j}$ (which has weight $-2H v_0 = m_0 v_0$ with $m_0 := d - k + 2j \ge 0$), induction on $n \ge 1$ using~\eqref{eq:su2_comm} yields
+\[
+  F (F^\dagger)^n v_0 \;=\; n(m_0 - n + 1) (F^\dagger)^{n-1} v_0.
+\]
+Hence on $W_j = (F^\dagger)^j \ker(F|_{\Lambda^{r-j} \otimes \Lambda^{k-r-j}})$, applying $F^s$ ($0 \le s \le j$) yields
+\[
+  (F^\dagger)^s F^s \big|_{W_j} \;=\; \prod_{t=0}^{s-1} (j - t)(m_0 - j + 1 + t)
+  \;=\; \frac{j!}{(j-s)!}\,\frac{(d - k + j + s)!}{(d - k + j)!}.
+\]
+In particular, at $s = 1$, $F^\dagger F|_{W_j} = j(d - k + j + 1) = \mu_j$, strictly increasing in $j$ (Lean theorem \texttt{t19}).
+Substituting into~\eqref{eq:exact_op_ids} gives the eigenvalue of $\binom{k}{r} P_{\Lambda^k}^{T_A}$ on $W_j$:
+\[
+  \sum_{s=0}^j \frac{(-1)^s}{(s!)^2} \frac{j!}{(j-s)!} \frac{(d - k + j + s)!}{(d - k + j)!}
+  \;=\; \sum_{s=0}^j (-1)^s \binom{j}{s} \binom{d - k + j + s}{s}
+  \;=\; (-1)^j \binom{d - k + j}{j},
+\]
+by the Chu--Vandermonde identity (expanding $\hyp{2}{1}(-j, d-k+j+1; 1; 1) = \frac{(-d+k-j)_j}{(1)_j} = (-1)^j \binom{d-k+j}{j}$). Dividing by $\binom{k}{r}$ yields~\eqref{eq:pascal_pieri}.
+On the primal side, $E = \frac{1}{2}(C_2(\mathrm{U}(d)) - C_2^{(A)} - C_2^{(B)}) + \text{const}$ acts on $V_{(2^\ell, 1^{k-2\ell})}$ by the standard quadratic Casimir content sum $e_\ell = \ell(k - \ell + 1) - r(k - r)$, which is strictly increasing for $0 \le \ell \le r \le \lfloor k/2 \rfloor$ (Lean theorem \texttt{t20}).
+
+\emph{(ii)} Since $T_A$ is self-adjoint for the Hilbert--Schmidt inner product $\langle X, Y \rangle = \Tr(X^\dagger Y)$ and is an involution, $\Tr(Q_\ell^{T_A} \Pi_j) = m_j M_{j,\ell}^{\mathrm{ferm}}$, while $\sum_{\ell=0}^r Q_\ell = I$ implies $\sum_{\ell=0}^r M_{j,\ell}^{\mathrm{ferm}} = 1$.
+Involutivity $(Q_\ell^{T_A})^{T_A} = Q_\ell$ and $\Tr(Q_{\ell_1} Q_{\ell_2}) = d_{\ell_1} \delta_{\ell_1,\ell_2}$ yield~\eqref{eq:involution} immediately.
+To obtain the closed-form Racah expression~\eqref{eq:racah_matrix}, observe that $E$ and $F^\dagger F$ satisfy the Racah/Leonard-pair relation inside the centralizer algebra of $\mathrm{U}(d)$: since $E^{T_A} = F^\dagger F$, the transition matrix $M_{j,\ell}^{\mathrm{ferm}}$ diagonalizes the tridiagonal action of $E$ in the $W_j$ basis (equivalently, the tridiagonal action of $F^\dagger F$ in the $V_{(2^\ell, 1^{k-2\ell})}$ basis).
+Explicitly, $M_{j,\ell}^{\mathrm{ferm}} / M_{j,0}^{\mathrm{ferm}} = f^{(2^\ell, 1^{k-2\ell})} R_\ell(\lambda(j))$ where $R_\ell$ is a polynomial of degree $\ell$ in $\mu_j = j(d-k+j+1)$ satisfying the discrete orthogonality relation~\eqref{eq:involution} with respect to the hypergeometric weight
+\[
+  w_j \;=\; \frac{m_j(d,k,r)\,\bigl(M_{j,0}^{\mathrm{ferm}}\bigr)^2}{\text{const}}
+  \;\propto\; \frac{(d-k+1)_j\,(d-k+1+2j)\,(-r)_j\,(-(k-r))_j}{j!\,(d-k+1+r+1)_j\,(d-k+1+(k-r)+1)_j}\cdot \frac{1}{d-k+1},
+\]
+which is the exact discrete weight of the Racah orthogonal polynomials~\cite{AndrewsAskeyRoy1999} with parameters $\alpha = d - k$, $\beta = 0$, $\gamma = -r - 1$, $\delta = -(k-r) - 1$ (so $\gamma + 1 = -r$, $\delta + 1 = -(k-r)$, $\alpha + \beta + 1 = d - k + 1$).
+Matching the normalization $R_\ell(0) = 1$ (corresponding to $j = 0$, where $W_0$ is the maximal-spin highest-weight sector and $M_{0,\ell}^{\mathrm{ferm}} = f^{(2^\ell, 1^{k-2\ell})}/\binom{k}{r}$ by Frobenius reciprocity) uniquely identifies $R_\ell(\mu_j)$ as the terminating ${}_4F_3(1)$ series in~\eqref{eq:racah_matrix}.
+
+\emph{(iii)} In~\eqref{eq:primal_decomp} and~\eqref{eq:pt_decomp}, replace $d$ by $-d$ using the generalized binomial reflection $\binom{-x}{n} = (-1)^n \binom{x+n-1}{n}$:
+\[
+  d_\ell^{\mathrm{ferm}}(-d, k)
+  = \frac{k - 2\ell + 1}{-d + 1} (-1)^\ell \binom{d+\ell-2}{\ell} (-1)^{k-\ell+1} \binom{d+k-\ell-1}{k-\ell+1}
+  = (-1)^k d_\ell^{\mathrm{bos}}(d, k),
+\]
+where the last equality is the Jacobi--Trudi formula for the two-row $\mathrm{GL}(d)$ irrep $V_{(k-\ell,\ell)}$.
+Similarly, $m_j^{\mathrm{ferm}}(-d,k,r) = (-1)^k m_j^{\mathrm{bos}}(d,k,r)$, and substituting $d \mapsto -d$ into the Racah orthogonality weights and Leonard-pair eigenvalues $\mu_j^{\mathrm{ferm}}(-d) = -j(d+k-j-1) = -\mu_j^{\mathrm{bos}}(d)$ yields the exact bosonic transition matrix $M_{j,\ell}^{\mathrm{bos}}(d,k,r) = M_{j,\ell}^{\mathrm{ferm}}(-d,k,r)$ (with $(-1)^k$ cancelling in~\eqref{eq:involution}).
+
+\emph{(iv)} Setting $\ell = r$ in~\eqref{eq:racah_matrix} cancels $(-r)_t$ between numerator and denominator, reducing the ${}_4F_3(1)$ to a terminating $1$-balanced ${}_3F_2(1)$ with parameters $a = d-k+j+1$, $b = r-k-1$, $c = d-k+1$, and $1+a+b-c-j = -(k-r)$. By the Pfaff--Saalsch\"utz theorem~\cite[Thm.~2.2.6]{AndrewsAskeyRoy1999}:
+\begin{align*}
+  \hyp{3}{2}\!\left(\begin{matrix} -j,\; a,\; b \\ c,\; 1+a+b-c-j \end{matrix};\; 1\right)
+  &= \frac{(c-a)_j (c-b)_j}{(c)_j (c-a-b)_j} \\
+  &= \frac{(-j)_j\,(d - r + 2)_j}{(d-k+1)_j\,(k - r - j + 1)_j}
+   = \frac{(-1)^j j!\,(d-r+2)_j}{(d-k+1)_j\,(k-r-j+1)_j}.
+\end{align*}
+Multiplying by $(-1)^j \frac{f^{(2^r, 1^{k-2r})}}{\binom{k}{r}} \frac{(d-k+1)_j}{j!}$ cancels $(-1)^{2j} = 1$, $j!$, and $(d-k+1)_j$, leaving
+\[
+  M_{j,r}^{\mathrm{ferm}}(d,k,r) \;=\; \frac{f^{(2^r, 1^{k-2r})}}{\binom{k}{r}} \cdot \frac{(d-r+2)_j / j!}{(k-r-j+1)_j / j!}
+  \;=\; \frac{f^{(2^r, 1^{k-2r})}}{\binom{k}{r}} \cdot \frac{\binom{d - r + 1 + j}{j}}{\binom{k - r}{j}} \;>\; 0.
+\]
+Conversely, suppose $0 \le \ell < r$. By~\eqref{eq:involution}, $\sum_{j=0}^r m_j M_{j,\ell}^{\mathrm{ferm}} M_{j,r}^{\mathrm{ferm}} = 0$ (since $Q_\ell \perp Q_r$ and $T_A$ preserves the Hilbert--Schmidt inner product).
+Because $m_j > 0$ and $M_{j,r}^{\mathrm{ferm}} > 0$ for all $j$, while $M_{0,\ell}^{\mathrm{ferm}} = f^{(2^\ell, 1^{k-2\ell})}/\binom{k}{r} > 0$, the vector $(M_{j,\ell}^{\mathrm{ferm}})_{j=0}^r$ \emph{must} contain at least one strictly negative entry!
+The identical orthogonality argument applied to $M_{j,0}^{\mathrm{bos}}(d,k,r) = (-1)^j \binom{-d-k+j}{j}/\binom{k}{r} = \binom{d+k-1}{j}/\binom{k}{r} > 0$ proves that $\ell = 0$ ($\Sym^k(\C^d)$) is the unique PPT irrep in $\Sym^r(\C^d) \otimes \Sym^{k-r}(\C^d)$.
+\end{proof}
+
+\begin{remark}[One-Line Proof of Unique PPT-Irrep Duality]
+Notice the remarkable simplicity of the second half of Theorem~\ref{thm:racah_duality}(iv): once Pfaff--Saalsch\"utz establishes that a single column $\ell^*$ is strictly positive ($M_{j,\ell^*} > 0$ for all $j$), Hilbert--Schmidt orthogonality of distinct projectors $Q_\ell^{T_A} \perp Q_{\ell^*}^{T_A}$ immediately forces \emph{every} other irrep $\ell \neq \ell^*$ to have strictly negative partial-transpose eigenvalues!
+\end{remark}
+
+\section{Universal Fermionic No-PPT Theorem, Minimum Negativity, and Werner Depolarization Thresholds}
+\label{sec:noppt}
+
+We now apply the compact $\mathfrak{su}(2)$ spectral calculus of Theorem~\ref{thm:racah_duality} to determine the universal global entanglement floors over the entire state space $\mathcal{D}(\Lambda^k(\C^d)) := \{\rho \succeq 0 : \Tr\rho = 1,\; \operatorname{supp}(\rho) \subseteq \Lambda^k(\C^d)\}$.
+Let $\rho_{\mathrm{iso}}(\Lambda^k(\C^d)) := Q_0 / d_0 = P_{\Lambda^k(\C^d)} / \binom{d}{k}$ be the maximally mixed (isotropic) $k$-fermion state, and let $\mathcal{T}(X) := \int_{\mathrm{U}(d)} (U^{\otimes r} \otimes U^{\otimes (k-r)}) X (U^{\otimes r} \otimes U^{\otimes (k-r)})^\dagger \, dU$ be the $\mathrm{U}(d)$-twirling channel.
+For any $\rho \in \mathcal{D}(\Lambda^k(\C^d))$, Schur's lemma implies $\mathcal{T}(\rho) = \rho_{\mathrm{iso}}(\Lambda^k(\C^d))$, and $\mathcal{T}$ is a convex combination of local unitaries $U^{\otimes r} \otimes U^{\otimes (k-r)}$.
+
+\begin{theorem}[Universal Fermionic No-PPT, Exact Minimax Negative Eigenvalue, Minimum Negativity, and Depolarization Threshold]
+\label{thm:noppt_negativity}
+Let $1 \le r \le \lfloor k/2 \rfloor$ and $d \ge k$, and set $j_* := 2\lfloor(r-1)/2\rfloor + 1$ (the largest odd integer $\le r$). For \emph{every} $k$-fermion state $\rho \in \mathcal{D}(\Lambda^k(\C^d))$:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=3pt]
+  \item \textbf{Universal No-PPT and Exact Minimax Negative Eigenvalue:}
+  \begin{equation}
+    \lambda_{\min}\bigl(\rho^{T_A}\bigr)
+    \;\le\; \lambda_{\min}\bigl(\rho_{\mathrm{iso}}(\Lambda^k(\C^d))^{T_A}\bigr)
+    \;=\; -\frac{\binom{d - k + j_*}{j_*}}{\binom{d}{k}\binom{k}{r}} \;<\; 0,
+    \label{eq:minimax_eig}
+  \end{equation}
+  with equality attained at $\rho = \rho_{\mathrm{iso}}(\Lambda^k(\C^d))$. When $d \ge k + 1$, $j_*$ is the unique minimizing $\mathfrak{su}(2)$ channel; at the pure-state boundary $d = k$, all odd channels $j \in \{1,3,\dots,j_*\}$ tie at $-\binom{k}{r}^{-1}$.
+
+  \item \textbf{Exact Minimum Trace-Norm Negativity:}
+  \begin{equation}
+    \Neg_r(\rho) \;:=\; \frac{\|\rho^{T_A}\|_1 - 1}{2}
+    \;\ge\; \Neg_r\bigl(\rho_{\mathrm{iso}}(\Lambda^k(\C^d))\bigr)
+    \;=\; \frac{1}{\binom{d}{k}\binom{k}{r}} \sum_{\substack{1 \le j \le r \\ j\text{ odd}}} \binom{d - k + j}{j}\, m_j(d, k, r).
+    \label{eq:min_neg}
+  \end{equation}
+  In particular, for the $1 \mid (k-1)$ cut ($r = 1$) and all $d \ge k \ge 2$,
+  \begin{equation}
+    \min_{\rho \in \mathcal{D}(\Lambda^k(\C^d))} \Neg_1(\rho) \;=\; \frac{k - 1}{d - k + 2},
+    \label{eq:neg_r1}
+  \end{equation}
+  recovering the two-qubit singlet negativity $\frac{1}{2}$ at $(d,k)=(2,2)$; and at the maximally filled Slater boundary $d = k$, for all $1 \le r \le \lfloor k/2 \rfloor$,
+  \begin{equation}
+    \Neg_r\bigl(\rho_{\mathrm{iso}}(\Lambda^k(\C^k))\bigr) \;=\; \frac{\binom{k}{r} - 1}{2}.
+    \label{eq:neg_dk}
+  \end{equation}
+
+  \item \textbf{Exact Fermionic Werner Depolarization Threshold:}
+  The depolarized isotropic state $\rho_t := (1 - t)\,\rho_{\mathrm{iso}}(\Lambda^k(\C^d)) + t\,\frac{I}{n_A n_B}$ ($t \in [0,1]$) belongs to $\PPT_r$ if and only if
+  \begin{equation}
+    t \;\ge\; t_{\PPT}(d, k, r) \;=\; \frac{|a_{j_*}|}{(n_A n_B)^{-1} + |a_{j_*}|},
+    \qquad
+    |a_{j_*}| := \frac{\binom{d - k + j_*}{j_*}}{\binom{d}{k}\binom{k}{r}}.
+    \label{eq:werner_t}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\mathcal{T}$ is a convex combination of local unitaries, $(\mathcal{T}(\rho))^{T_A} = \int (\overline{U}^{\otimes r} \otimes U^{\otimes (k-r)}) \rho^{T_A} (\overline{U}^{\otimes r} \otimes U^{\otimes (k-r)})^\dagger dU$.
+By concavity of $\lambda_{\min}$ on Hermitian matrices, $\lambda_{\min}(\rho^{T_A}) \le \lambda_{\min}(\mathcal{T}(\rho)^{T_A}) = \lambda_{\min}(\rho_{\mathrm{iso}}^{T_A})$.
+By Theorem~\ref{thm:racah_duality}(i), the eigenvalues of $\rho_{\mathrm{iso}}^{T_A}$ are $a_j := (-1)^j \binom{d-k+j}{j} / (\binom{d}{k}\binom{k}{r})$ on $W_j$ ($0 \le j \le r$).
+For $d \ge k + 1$, Pascal's identity gives $\binom{d-k+j+1}{j+1} > \binom{d-k+j}{j}$ (Lean theorem \texttt{t24}), so $|a_j|$ is strictly increasing in $j$, and the most negative eigenvalue occurs uniquely at the largest odd integer $j_* \le r$ (Lean theorems \texttt{t21}--\texttt{t22}). At $d = k$, $\binom{j}{j} = 1$ for all $j$ (Lean theorem \texttt{t25}), yielding the tie at $-\binom{k}{r}^{-1}$.
+
+For~\eqref{eq:min_neg}, convexity and local-unitary invariance of $\|\cdot\|_1$ give $\Neg_r(\rho) \ge \Neg_r(\mathcal{T}(\rho)) = \Neg_r(\rho_{\mathrm{iso}}) = \sum_{j\text{ odd}} |a_j| m_j$.
+At $r = 1$, $j = 1$ is the sole odd channel with $m_1(d,k,1) = \binom{d}{0}\binom{d}{k-2} = \binom{d}{k-2}$, so
+\[
+  \Neg_1(\rho_{\mathrm{iso}})
+  = \frac{(d - k + 1)\binom{d}{k-2}}{\binom{d}{k}\,k}
+  = \frac{(d - k + 1)\,k(k-1)}{(d-k+2)(d-k+1)\,k}
+  = \frac{k - 1}{d - k + 2}.
+\]
+At $d = k$, $\Lambda^k(\C^k)$ is one-dimensional and its unique state is a pure maximally entangled state across $r \mid (k-r)$ of Schmidt rank $B := \binom{k}{r}$ (all $B$ disjoint splits $S_A \sqcup S_B = \{0,\dots,k-1\}$ have equal amplitude $\pm B^{-1/2}$), whose partial transpose has eigenvalues $+1/B$ (multiplicity $B(B+1)/2$) and $-1/B$ (multiplicity $B(B-1)/2$), giving $\Neg_r = \frac{B(B-1)}{2B} = \frac{B-1}{2}$.
+Finally, $\rho_t^{T_A}$ has eigenvalues $(1-t)a_j + t(n_A n_B)^{-1}$, which are all $\ge 0$ iff $(1-t)a_{j_*} + t(n_A n_B)^{-1} \ge 0$, equivalent to~\eqref{eq:werner_t}.
+\end{proof}
+
+\section{Universal PPT Entanglement Collapse, Exact \texorpdfstring{$r=1,2,3$}{r=1,2,3} Phase Diagrams, Cut-Reversal, and the \texorpdfstring{$k - r = 5$}{k - r = 5} Channel Transition}
+\label{sec:collapse}
+
+Recall the three canonical information-theoretic PPT entanglement measures for a bipartite state $\rho$:
+the PPT relative entropy $\ER(\rho; r) := \min_{\sigma \in \PPT_r} D(\rho \| \sigma)$ (with $D(\rho \| \sigma) = \Tr[\rho(\log_2 \rho - \log_2 \sigma)]$),
+the max-relative entropy / logarithmic PPT robustness $\Dmax(\rho; r) := \min\{\log_2 \lambda : \rho \preceq \lambda \sigma,\; \sigma \in \PPT_r\}$~\cite{Datta2009},
+and the trace-norm distance $\dist_1(\rho, \PPT_r) := \min_{\sigma \in \PPT_r} \|\rho - \sigma\|_1$.
+Define the exact linear-programming (LP) maximum PPT overlap with $\Lambda^k(\C^d)$:
+\begin{equation}
+  p_0^{\max}(d, k, r)
+  \;:=\; \max_{\sigma \in \PPT_r} \Tr\bigl(Q_0 \sigma\bigr)
+  \;=\; \max\Biggl\{ p_0 \;:\; p \in \Delta_r,\;\; \sum_{\ell=0}^r \frac{M_{j,\ell}^{\mathrm{ferm}}(d,k,r)}{d_\ell(d,k)}\,p_\ell \ge 0 \;\;\forall\, 0 \le j \le r \Biggr\},
+  \label{eq:p0_lp}
+\end{equation}
+where $\Delta_r := \{p \in \R_{\ge 0}^{r+1} : \sum_{\ell=0}^r p_\ell = 1\}$ parametrizes all $\mathrm{U}(d)$-invariant states $\sigma(p) = \sum_{\ell=0}^r p_\ell \frac{Q_\ell}{d_\ell}$.
+
+\begin{theorem}[Universal PPT Collapse, Exact $r=1,2,3$ Laws, Cut-Reversal, and $k-r \ge 5$ Channel Transition]
+\label{thm:ppt_collapse}
+Let $1 \le r \le \lfloor k/2 \rfloor$ and $d \ge k$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=3pt]
+  \item \textbf{Simultaneous Three-Metric Collapse and Zero $D_1$--$D_\infty$ Gap:}
+  \begin{align}
+    \min_{\rho \in \mathcal{D}(\Lambda^k(\C^d))} \ER(\rho; r)
+    &= \ER\bigl(\rho_{\mathrm{iso}}(\Lambda^k); r\bigr)
+    = \Dmax\bigl(\rho_{\mathrm{iso}}(\Lambda^k); r\bigr)
+    = \log_2 \frac{1}{p_0^{\max}(d, k, r)},
+    \label{eq:ent_collapse}\\
+    \dist_1\bigl(\rho_{\mathrm{iso}}(\Lambda^k), \PPT_r\bigr)
+    &= 2\bigl(1 - p_0^{\max}(d, k, r)\bigr).
+    \label{eq:l1_collapse}
+  \end{align}
+
+  \item \textbf{Exact All-$(d,k)$ Laws for $r = 1$, $r = 2$, and Cut-Reversal Transition:}
+  \begin{align}
+    p_0^{\max}(d, k, 1) &= \frac{1}{k} \qquad (\forall\, d \ge k \ge 2,\;\text{strictly } d\text{-independent!}),
+    \label{eq:p0_r1}\\
+    p_0^{\max}(d, k, 2) &= \frac{d - k + 2}{(k - 1) d} \qquad (\forall\, d \ge k \ge 4).
+    \label{eq:p0_r2}
+  \end{align}
+  In particular, every $k$-fermion state $\rho \in \mathcal{D}(\Lambda^k(\C^d))$ carries at least $\log_2 k$ ebits of $1|(k-1)$ PPT relative entropy regardless of $d$.
+  Comparing cuts $r = 2$ and $r = 1$ gives the exact \emph{cut-reversal phase transition}:
+  \begin{equation}
+    p_0^{\max}(d, k, 2) > p_0^{\max}(d, k, 1)
+    \;\Longleftrightarrow\;
+    \ER(\rho_{\mathrm{iso}}; 2) < \ER(\rho_{\mathrm{iso}}; 1)
+    \;\Longleftrightarrow\;
+    d > k(k - 2),
+    \label{eq:cut_rev}
+  \end{equation}
+  with exact ties at $d = 8$ ($k=4$), $d = 15$ ($k=5$), and $d = 24$ ($k=6$).
+
+  \item \textbf{Complete Three-Phase Classification for $r = 3$ (All $d \ge k \ge 6$):}
+  \begin{equation}
+    p_0^{\max}(d, k, 3) \;=\;
+    \begin{cases}
+      \displaystyle \frac{1}{\binom{k}{3}}, & d = k \text{ (pure Slater, }\ell \in \{0,2,3\}\text{)},\\[10pt]
+      \displaystyle \frac{(d - k + 2)(d - k + 3)}{(k - 2)(d^2 - d + k - 3)}, & \begin{aligned}[c] &d \ge k + 1\text{ and }k \in \{6,7\}, \text{ or}\\ &k \ge 8,\; k+1 \le d \le \tfrac{(k-3)(k-4)}{k-7},\end{aligned}\\[14pt]
+      \displaystyle \frac{3\bigl((3k - 14)d - 3(k - 2)(k - 4)\bigr)}{k(k - 2)\bigl((2k - 11)d - 3(k - 4)\bigr)}, & k \ge 8\text{ and } d > \dfrac{(k - 3)(k - 4)}{k - 7},
+    \end{cases}
+    \label{eq:p0_r3_complete}
+  \end{equation}
+  where the third regime activates the $j = 3$ constraint and intermediate irrep $\ell = 1$ (active basis $\ell \in \{0,1,3\}$, $j \in \{1,3\}$), strictly reducing the $d \to \infty$ overlap limit from $\frac{1}{k-2}$ to $\frac{3(3k-14)}{k(k-2)(2k-11)}$ (e.g., $\frac{1}{8}$ vs.\ $\frac{1}{6}$ at $k = 8$, and $\frac{13}{147}$ vs.\ $\frac{1}{7}$ at $k = 9$).
+
+  \item \textbf{Universal $k - r \ge 5$ Channel Phase Transition for All $r \ge 3$:}
+  Along the two-irrep edge $\mathrm{conv}\{Q_0/d_0,\, Q_r/d_r\}$, imposing $y_1 = 0$ yields the exact candidate overlap
+  \begin{equation}
+    p_0^{(2\text{-irrep})}(d, k, r) \;=\; \left(1 + (k - r)\frac{(d + 1)!\,(d - k + 1)!}{(d - k + r)!\,(d - r + 2)!}\right)^{-1}
+    \;\xrightarrow{\;d \to \infty\;}\; \frac{1}{k - r + 1}.
+    \label{eq:p0_2irrep}
+  \end{equation}
+  The odd channel $j = 3$ violates nonnegativity ($y_3 < 0$) at this two-irrep vertex if and only if
+  \begin{equation}
+    Q_{k,r}(d) \;:=\; (k - r - 1)(k - r - 2)(d - k + 2)(d - k + 3) - 6(d - r + 3)(d - r + 4) \;>\; 0.
+    \label{eq:Qkr_poly}
+  \end{equation}
+  As $d \to \infty$, $Q_{k,r}(d) \sim \bigl[(k-r-1)(k-r-2) - 6\bigr] d^2$, so channel $j = 3$ overtakes $j = 1$ at large $d$ \emph{if and only if} $\binom{k-r}{3} > \binom{k-r}{1}$, i.e., $k - r \ge 5$ (exact asymptotic tie at $k - r = 4$).
+  Furthermore, on the universal critical line $k = r + 5$, the polynomial~\eqref{eq:Qkr_poly} factors identically for \emph{all} $r \ge 3$ as
+  \begin{equation}
+    Q_{r+5, r}(d) \;=\; 6(d - r)(d - r - 17),
+    \label{eq:Q_crit_line}
+  \end{equation}
+  yielding an exact tie at $d = r + 17$ and a sharp finite-$d$ phase transition at $d_c(r + 5, r) = r + 18$ (specifically $d_c = 21$ at $(r,k)=(3,8)$, $d_c = 22$ at $(4,9)$, and $d_c = 23$ at $(5,10)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} For any $\rho \in \mathcal{D}(\Lambda^k)$ and $\sigma \in \PPT_r$, joint convexity and $\mathrm{U}(d)$-invariance of $D(\cdot \| \cdot)$ give $D(\rho \| \sigma) \ge D(\mathcal{T}(\rho) \| \mathcal{T}(\sigma)) = D(\rho_{\mathrm{iso}} \| \sigma(p))$, where $\sigma(p) = \sum_{\ell=0}^r p_\ell Q_\ell / d_\ell \in \PPT_r$ with $p_0 = \Tr(Q_0 \sigma) \le p_0^{\max}$.
+Since $Q_0$ commutes with $\sigma(p)$ and $\sigma(p)|_{\Lambda^k} = \frac{p_0}{d_0} Q_0$, we have
+\[
+  D\bigl(\rho_{\mathrm{iso}} \| \sigma(p)\bigr)
+  \;=\; \Tr\Bigl[\frac{Q_0}{d_0} \bigl(\log_2(d_0^{-1} Q_0) - \log_2(p_0 d_0^{-1} Q_0)\bigr)\Bigr]
+  \;=\; \log_2\frac{1}{p_0} \;\ge\; \log_2\frac{1}{p_0^{\max}}.
+\]
+Conversely, let $\sigma^* = \sum_{\ell=0}^r p_\ell^* Q_\ell / d_\ell \in \PPT_r$ attain $p_0^* = p_0^{\max}$. Since $p_\ell^* \ge 0$ for all $\ell \ge 1$, the operator inequality $\rho_{\mathrm{iso}} = \frac{Q_0}{d_0} \preceq \frac{1}{p_0^{\max}} \sigma^*$ holds directly!
+Therefore $\log_2(1/p_0^{\max}) \le \ER(\rho_{\mathrm{iso}}; r) \le \Dmax(\rho_{\mathrm{iso}}; r) \le \log_2(1/p_0^{\max})$, forcing exact equality and zero $D_1$--$D_\infty$ gap.
+Likewise, by contractivity of $\|\cdot\|_1$ under $\mathcal{T}$ and orthogonality of $Q_\ell$, $\|\rho_{\mathrm{iso}} - \sigma(p)\|_1 = (1 - p_0) + \sum_{\ell=1}^r p_\ell = 2(1 - p_0) \ge 2(1 - p_0^{\max})$, with equality at $\sigma^*$.
+
+\emph{(ii)} Denote $A_{j,\ell} := M_{j,\ell}^{\mathrm{ferm}} / d_\ell$.
+For $r = 1$, the sole negative entry is $A_{1,0} = -\frac{d-k+1}{k d_0}$, while $A_{1,1} = \frac{f^{(2,1^{k-2})}}{k d_1} \frac{d}{k-1} = \frac{d-k+1}{k(k-1) d_0}$ (since $d_1 = \frac{(k-1)d}{d-k+1} d_0$ and $f^{(2,1^{k-2})} = k - 1$).
+Hence $y_1 = A_{1,0} p_0 + A_{1,1}(1 - p_0) \ge 0 \iff -(k-1) p_0 + (1 - p_0) \ge 0 \iff p_0 \le \frac{1}{k}$ identically for all $d \ge k \ge 2$.
+For $r = 2$, $j = 1$ is the unique odd channel. Setting $p_1 = 0$ and $y_1 = A_{1,0} p_0 + A_{1,2}(1 - p_0) = 0$ gives $p_0 = \frac{A_{1,2}}{A_{1,2} - A_{1,0}} = \frac{d - k + 2}{(k - 1)d}$, where we used $M_{1,0} = -\frac{d-k+1}{\binom{k}{2}}$, $M_{1,2} = \frac{k(k-3)}{2\binom{k}{2}} \frac{d}{k-2}$, and $d_2 = \frac{k-3}{d+1}\binom{d+1}{2}\binom{d+1}{k-1} = \frac{(k-3) d (d+1) k}{2(d-k+1)(d-k+2)} d_0$.
+To certify global LP optimality for \emph{all} $d \ge k \ge 4$, choose the single dual multiplier $u_1 = \frac{p_0}{A_{1,2}} > 0$ on $y_1 \ge 0$ (and $\lambda = p_0$). The dual inequalities $\lambda - u_1 A_{1,\ell} \ge \delta_{\ell,0}$ hold with equality at $\ell = 0, 2$, and at $\ell = 1$ reduce to $A_{1,2} - A_{1,1} \ge 0$. Direct algebra using~\eqref{eq:racah_matrix} gives the remarkably clean identity
+\begin{equation}
+  (A_{1,2} - A_{1,1})\, d_1 \;=\; \frac{d - k}{k} \;\ge\; 0 \qquad (\forall\, d \ge k \ge 4),
+  \label{eq:r2_dual_margin}
+\end{equation}
+completing the proof of~\eqref{eq:p0_r2}!
+Comparing $p_0^{\max}(d,k,2) - p_0^{\max}(d,k,1) = \frac{d - k(k-2)}{k(k-1)d}$ immediately proves~\eqref{eq:cut_rev} (Lean theorems \texttt{t07}--\texttt{t09}).
+
+\emph{(iii)--(iv)} For general $r \ge 3$, setting $p_\ell = 0$ for $1 \le \ell \le r-1$ and solving $y_1 = A_{1,0} p_0 + A_{1,r}(1-p_0) = 0$ using~\eqref{eq:pascal_pieri} and~\eqref{eq:pfaff_ferm} gives
+\[
+  \frac{|A_{1,0}|}{A_{1,r}}
+  = \frac{(d-k+1)\,d_r}{f^{(2^r,1^{k-2r})}\,\frac{d-r+2}{k-r}\,d_0}
+  = (k - r)\frac{(d + 1)!\,(d - k + 1)!}{(d - k + r)!\,(d - r + 2)!},
+\]
+proving~\eqref{eq:p0_2irrep}.
+At this two-irrep vertex, $y_3 = A_{3,0} p_0 + A_{3,r}(1-p_0) < 0 \iff \frac{|A_{3,0}|}{A_{3,r}} > \frac{|A_{1,0}|}{A_{1,r}}$.
+Taking the ratio of~\eqref{eq:pascal_pieri} and~\eqref{eq:pfaff_ferm} at $j = 3$ versus $j = 1$ cancels $d_0$, $d_r$, $f^{(2^r,1^{k-2r})}$, and $\binom{k}{r}$ completely:
+\begin{align*}
+  \frac{R_3(d,k,r)}{R_1(d,k,r)}
+  &\;:=\; \frac{|A_{3,0}|/A_{3,r}}{|A_{1,0}|/A_{1,r}}
+   \;=\; \frac{\binom{d-k+3}{3}/\binom{d-k+1}{1}}{\bigl(\binom{d-r+4}{3}/\binom{k-r}{3}\bigr) / \bigl(\frac{d-r+2}{k-r}\bigr)} \\
+  &\;=\; \frac{(k - r - 1)(k - r - 2)(d - k + 2)(d - k + 3)}{6(d - r + 3)(d - r + 4)},
+\end{align*}
+so $R_3 > R_1 \iff Q_{k,r}(d) > 0$, proving~\eqref{eq:Qkr_poly}.
+Substituting $k = r + 5$ and $x = d - r$ yields $Q_{r+5,r}(d) = 6[2(x-3)(x-2) - (x+3)(x+4)] = 6(x^2 - 17x) = 6(d-r)(d-r-17)$ (Lean theorems \texttt{t10}--\texttt{t12}).
+Finally, specialized to $r = 3$:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item At $d = k$, $\Lambda^k(\C^k)$ is a pure maximally entangled state of Schmidt rank $\binom{k}{3}$, so $p_0^{\max}(k,k,3) = 1/\binom{k}{3}$ by Rains' bound~\cite{Rains2001} (attained on active basis $\ell \in \{0,2,3\}$).
+  \item At $r = 3$, $Q_{k,3}(d)$ factors linearly for every $k$ as $Q_{k,3}(d) = (k-2)(d - k + 5)\bigl((k-7)d - (k-3)(k-4)\bigr)$ (Lean theorem \texttt{t13}). Thus for $d \ge k + 1$ with $k \in \{6, 7\}$ or $(k-7)d \le (k-3)(k-4)$, the two-irrep vertex $p_0^{(2\text{-irrep})}(d,k,3) = \frac{(d-k+2)(d-k+3)}{(k-2)(d^2 - d + k - 3)}$ is primal-feasible ($y_3 \ge 0$, and $y_0, y_2 > 0$). Its dual optimality with single multiplier $u_1 = p_0/A_{1,3} > 0$ requires $A_{1,3} \ge A_{1,\ell}$ for $\ell \in \{1,2\}$, which reduces algebraically to the two positive factored numerators
+  \begin{align*}
+    d_0(A_{1,3} - A_{1,1}) &= \frac{2(d - k + 1)\bigl(2d(d - k - 1) + 3(k - 2)\bigr)}{d k (d + 1)(k - 2)(k - 1)} > 0, \\
+    d_0(A_{1,3} - A_{1,2}) &= \frac{2(k - 4)(d - k - 1)(d - k + 1)(d - k + 2)}{d k (d + 1)(k - 3)(k - 2)(k - 1)} \ge 0
+  \end{align*}
+  for all $k \ge 6$ and $d \ge k + 1$ (Lean theorems \texttt{t15}--\texttt{t17}; note that $A_{1,3} - A_{1,2} < 0$ at $d = k$, explaining precisely why $\ell = 2$ activates at $d = k$!).
+  \item When $k \ge 8$ and $d > \frac{(k-3)(k-4)}{k-7}$, $y_3 < 0$ at the two-irrep vertex. Solving the exact $3 \times 3$ linear system $p_0 + p_1 + p_3 = 1$, $y_1 = 0$, $y_3 = 0$ on active basis $\ell \in \{0,1,3\}$ yields the third branch of~\eqref{eq:p0_r3_complete} together with
+  \begin{align*}
+    p_1(d,k,3) &= \frac{3\bigl((k - 7)d - (k - 3)(k - 4)\bigr)}{k\bigl((2k - 11)d - 3(k - 4)\bigr)} > 0, \\
+    p_3(d,k,3) &= \frac{2d(k - 5)(k - 4)}{(k - 2)\bigl((2k - 11)d - 3(k - 4)\bigr)} > 0,
+  \end{align*}
+  whose exact primal and dual LP feasibility (including $y_2 > 0$ and dual slack at $\ell = 2$) is certified in exact $\Q$ in Appendix~\ref{app:certs} and Check~\texttt{C10}.
+\end{itemize}
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_cut_reversal_and_channel_transition.png}
+  \caption{\textbf{Universal PPT Entanglement Phase Structure (Theorem~\ref{thm:ppt_collapse}).}
+  \textbf{(a)} Exact PPT relative entropy $\ER(\rho_{\mathrm{iso}}(\Lambda^k); r)$ across $r=1$ (dashed, $d$-independent $\log_2 k$) and $r=2$ (solid), displaying the exact cut-reversal ties at $d = k(k-2)$ ($d=8, 15, 24$ for $k=4, 5, 6$).
+  \textbf{(b)} Exact maximum PPT overlap $p_0^{\max}(d,k,3)$ for $r=3$: for $k \in \{6,7\}$ ($k-r \le 4$), the two-irrep law is globally exact for all $d \ge k+1$; for $k \in \{8,9\}$ ($k-r \ge 5$), the $j=3$ channel activates sharply at $d_c = 21$ ($k=8$) and $d_c = 16$ ($k=9$), forcing the three-irrep phase~\eqref{eq:p0_r3_complete} strictly below the two-irrep curve.}
+  \label{fig:cut_and_channel}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_negativity_and_werner_thresholds.png}
+  \caption{\textbf{Universal Fermionic Negativity Floor and Depolarization Thresholds (Theorem~\ref{thm:noppt_negativity}).}
+  \textbf{(a)} Exact minimum trace-norm negativity $\Neg_r(\rho_{\mathrm{iso}}(\Lambda^k))$ across cuts $r = 1, 2, 3$ for $k = 4, 6$, demonstrating the $\mathcal{O}(d^{-1})$ decay of $\Neg_1 = \frac{k-1}{d-k+2}$ and the boundary pure-Slater anchor $\frac{\binom{k}{r}-1}{2}$ at $d = k$.
+  \textbf{(b)} Exact fermionic Werner depolarization thresholds $t_{\PPT}(d,k,r)$ from~\eqref{eq:werner_t} approaching $1$ rapidly with $d$ for higher cuts $r \ge 2$.}
+  \label{fig:neg_and_werner}
+\end{figure}
+
+\section{Exact Hilbert--Schmidt Distance and the \texorpdfstring{$(4,2)$}{(4,2)} Four-Metric vs.\ Water-Filling Dichotomy}
+\label{sec:hs_dichotomy}
+
+We now determine the exact Euclidean (Hilbert--Schmidt) distance from $\rho_{\mathrm{iso}}(\Lambda^k(\C^d))$ to $\PPT_r$,
+\begin{equation}
+  \dist_{\mathrm{HS}}\bigl(\rho_{\mathrm{iso}}(\Lambda^k), \PPT_r\bigr)^2
+  \;=\; \min_{\sigma \in \PPT_r} \bigl\|\rho_{\mathrm{iso}}(\Lambda^k) - \sigma\bigr\|_2^2
+  \;=\; \min_{p \in \Delta_r,\; A p \ge 0} \left(\frac{(1 - p_0)^2}{d_0} + \sum_{\ell=1}^r \frac{p_\ell^2}{d_\ell}\right),
+  \label{eq:hs_qp}
+\end{equation}
+where the reduction to $\mathrm{U}(d)$-invariant states follows from strict convexity and unitary invariance of $\|\cdot\|_2^2$.
+Because $T_A$ is a Hilbert--Schmidt isometry, relaxing the primal PSD constraint $p_\ell \ge 0$ leaves the unconstrained spectral water-filling problem on $\rho_{\mathrm{iso}}^{T_A} = \sum_{j=0}^r a_j \Pi_j$: projecting onto $\{Y \succeq 0 : \Tr Y = 1\}$ sets all odd (negative) eigenvalues to $0$ and shifts every even (positive) eigenvalue downward by $\tau := \Neg_r(\rho_{\mathrm{iso}}) / M_{\mathrm{even}}$ (provided $a_0 \ge \tau$, which holds throughout the regimes below), where $M_{\mathrm{even}} := \sum_{j\text{ even}} m_j(d,k,r)$, yielding the universal lower bound
+\begin{equation}
+  \dist_{\mathrm{WF}}\bigl(\rho_{\mathrm{iso}}(\Lambda^k), \PPT_r\bigr)^2
+  \;:=\; \sum_{j\text{ odd}} m_j a_j^2 + \frac{\Neg_r(\rho_{\mathrm{iso}})^2}{M_{\mathrm{even}}}
+  \;\le\; \dist_{\mathrm{HS}}\bigl(\rho_{\mathrm{iso}}(\Lambda^k), \PPT_r\bigr)^2,
+  \label{eq:wf_lb}
+\end{equation}
+with equality if and only if the inverse partial transpose $\sigma_{\mathrm{wf}} := Y_{\mathrm{wf}}^{T_A}$ has nonnegative primal weights $p_{\mathrm{wf}}[\ell] = \sum_{j=0}^r M_{j,\ell}^{\mathrm{ferm}} m_j y_{\mathrm{wf}}[j] \ge 0$ for all $\ell$.
+Remarkably, at $r = 2$, this primal-positivity condition is governed by a \emph{single} cubic polynomial that produces a razor-sharp dichotomy separating $(k,r)=(4,2)$ from all $k \ge 5$.
+
+\begin{theorem}[Exact Hilbert--Schmidt Distance and the $(4,2)$ Water-Filling vs.\ Four-Metric Collapse Dichotomy]
+\label{thm:hs_dichotomy}
+Define the integer cubic polynomial
+\begin{equation}
+  P(k, d) \;:=\; (k - 4) d^3 - (k^2 - 5k + 4) d^2 - (k^2 - 6k + 8) d - 2(k - 2)^2.
+  \label{eq:kkt_cubic}
+\end{equation}
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=3pt]
+  \item \textbf{Exact Water-Filling Regimes ($r = 1$ and $d = k$):}
+  For $r = 1$ (all $d \ge k \ge 2$) and for the pure-Slater boundary $d = k$ (all $1 \le r \le \lfloor k/2 \rfloor$), unconstrained water-filling is globally exact:
+  \begin{equation}
+    \dist_{\mathrm{HS}}\bigl(\rho_{\mathrm{iso}}(\Lambda^k(\C^k)), \PPT_r\bigr)^2
+    \;=\; \dist_{\mathrm{WF}}^2
+    \;=\; \frac{\binom{k}{r} - 1}{\binom{k}{r} + 1}.
+    \label{eq:hs_dk}
+  \end{equation}
+
+  \item \textbf{Unique $(4,2)$ Interior Water-Filling Exception:}
+  At $r = 2$, $P(4, d) = -8$ identically for all $d \ge 4$ and $P(k, k) = -8$ identically for all $k \ge 4$.
+  Consequently, at $(k, r) = (4, 2)$ for \emph{every} $d \ge 4$ (and on the boundary $d = k$ for every $k \ge 4$), the unconstrained water-filling state $\sigma_{\mathrm{wf}}$ is strictly primal-positive ($p_{\mathrm{wf}}[1] > 0$) and globally optimal for~\eqref{eq:hs_qp}, yielding e.g.\ $\dist_{\mathrm{HS}}(\rho_{\mathrm{iso}}(\Lambda^4(\C^6)), \PPT_2)^2 = \frac{7}{152}$.
+
+  \item \textbf{Universal Four-Metric Collapse for All $k \ge 5$ and $d \ge k + 1$:}
+  Substituting $k = 5 + u$ and $d = k + 1 + v = 6 + u + v$ ($u, v \ge 0$), the cubic $P(k,d)$ expands symmetrically with strictly positive integer coefficients:
+  \begin{align}
+    P(5 + u,\, 6 + u + v)
+    &= u^3 v + u^3 + 2 u^2 v^2 + 16 u^2 v + 14 u^2 + u v^3 + 16 u v^2 \nonumber\\
+    &\quad + 72 u v + 57 u + v^3 + 14 v^2 + 57 v + 36 \;\ge\; 36 \;>\; 0.
+    \label{eq:shifted_cubic}
+  \end{align}
+  Therefore, for \emph{every} $k \ge 5$ and \emph{every} $d \ge k + 1$, the unconstrained water-filling state violates primal positivity ($p_{\mathrm{wf}}[1] < 0$), and the unique two-irrep state
+  \begin{equation}
+    \sigma^*(d, k, 2) \;=\; \frac{d - k + 2}{(k - 1) d}\,\frac{Q_0}{d_0} \;+\; \frac{(k - 2)(d + 1)}{(k - 1) d}\,\frac{Q_2}{d_2}
+    \label{eq:four_metric_state}
+  \end{equation}
+  is the \emph{simultaneous global minimizer of all four entanglement metrics} $\ER$, $\Dmax$, $\dist_1$, and $\dist_{\mathrm{HS}}$, with exact closed-form Hilbert--Schmidt distance
+  \begin{equation}
+    \dist_{\mathrm{HS}}\bigl(\rho_{\mathrm{iso}}(\Lambda^k(\C^d)), \PPT_2\bigr)^2
+    \;=\; \left(\frac{(k - 2)(d + 1)}{(k - 1) d}\right)^2 \left(\frac{1}{d_0(d,k)} + \frac{1}{d_2(d,k)}\right)
+    \;>\; \dist_{\mathrm{WF}}^2.
+    \label{eq:hs_collapse}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} At $r = 1$, there are only two irreps $\ell \in \{0,1\}$, so setting $y_1 = 0$ uniquely fixes $p_0 = 1/k > 0$, $p_1 = (k-1)/k > 0$, which automatically coincides with water-filling.
+At $d = k$, $B = \binom{k}{r}$, $M_{\mathrm{even}} = B(B+1)/2$, $M_{\mathrm{odd}} = B(B-1)/2$, and $Y_{\mathrm{wf}} = (\frac{1}{B} - \tau)\Pi_{\mathrm{even}} = \frac{2}{B(B+1)} \Pi_{\mathrm{even}}$ is a positive scalar multiple of the symmetric projector on $\C^B \otimes \C^B$, whose partial transpose is $\frac{1}{B(B+1)}(I + \mathrm{SWAP}) \succeq 0$ (all primal weights $p_{\mathrm{wf}}[\ell] \ge 0$)!
+Its squared Hilbert--Schmidt distance is $\frac{B(B-1)}{2 B^2} + \frac{((B-1)/2)^2}{B(B+1)/2} = \frac{B-1}{2B}\bigl(1 + \frac{B-1}{B+1}\bigr) = \frac{B-1}{B+1}$.
+
+\emph{(ii)--(iii)} At $r = 2$, consider the strictly convex quadratic program~\eqref{eq:hs_qp} with objective $f(p) = \frac{(1-p_0)^2}{d_0} + \frac{p_1^2}{d_1} + \frac{p_2^2}{d_2}$, equality constraint $p_0 + p_1 + p_2 = 1$ (multiplier $\nu$), PPT inequality $y_1 = a_0 p_0 + a_1 p_1 + a_2 p_2 \ge 0$ (multiplier $\lambda \ge 0$, where $a_\ell := M_{1,\ell}^{\mathrm{ferm}}/d_\ell$), and primal bounds $p_\ell \ge 0$ (multipliers $\mu_\ell \ge 0$).
+At the candidate boundary point $p^* = (p_0^*, 0, 1 - p_0^*)$ with $p_0^* = \frac{d-k+2}{(k-1)d}$ (so $y_1 = 0$, $y_0 > 0$, $y_2 > 0$ by Theorem~\ref{thm:ppt_collapse}(ii)), the gradient of $f$ is $g_0 = -\frac{2(1-p_0^*)}{d_0}$, $g_1 = 0$, $g_2 = \frac{2(1-p_0^*)}{d_2}$.
+Stationarity on the active coordinates $\ell \in \{0, 2\}$ ($g_\ell + \nu - \lambda a_\ell = 0$) uniquely determines
+\[
+  \lambda \;=\; \frac{g_2 - g_0}{a_2 - a_0} \;=\; \frac{2(1 - p_0^*)(d_0^{-1} + d_2^{-1})}{a_2 - a_0} \;>\; 0,
+  \qquad
+  \nu \;=\; \lambda a_2 - g_2 \;=\; \frac{2(1 - p_0^*)(a_2 d_0^{-1} + a_0 d_2^{-1})}{a_2 - a_0}.
+\]
+Because~\eqref{eq:hs_qp} is strictly convex, $p^*$ is the unique global minimizer if and only if the KKT dual multiplier $\mu_1 = g_1 + \nu - \lambda a_1$ is nonnegative:
+\begin{equation}
+  \mu_1 \;=\; \nu - \lambda a_1
+  \;=\; \frac{2(1 - p_0^*)}{a_2 - a_0}\left(\frac{a_2 - a_1}{d_0} - \frac{a_1 - a_0}{d_2}\right) \;\ge\; 0.
+  \label{eq:kkt_mu1}
+\end{equation}
+Substituting the exact formulas for $a_0, a_1, a_2, d_0, d_1, d_2$ from Theorem~\ref{thm:racah_duality} into the bracketed factor in~\eqref{eq:kkt_mu1} produces the exact algebraic identity (verified symbolically and in Check~\texttt{C13}):
+\begin{equation}
+  \left(\frac{a_2 - a_1}{d_0} - \frac{a_1 - a_0}{d_2}\right) d_0 d_1 \binom{k}{2}
+  \;=\; \frac{(k - 1)^2\, P(k, d)}{2 d (d + 1)(k - 3)(k - 2)},
+  \label{eq:kkt_cubic_id}
+\end{equation}
+where $P(k, d)$ is the cubic polynomial~\eqref{eq:kkt_cubic}!
+By Lean theorems \texttt{t01}--\texttt{t03}, substituting $k = 5 + u$, $d = 6 + u + v$ ($u, v \ge 0$) gives~\eqref{eq:shifted_cubic}, proving $P(k, d) \ge 36 > 0$ and hence $\mu_1 > 0$ for \emph{all} $k \ge 5$ and $d \ge k + 1$.
+Thus $p^*$ satisfies strict KKT optimality for~\eqref{eq:hs_qp}, proving~\eqref{eq:four_metric_state} and~\eqref{eq:hs_collapse}.
+Conversely, by Lean theorems \texttt{t05}--\texttt{t06}, $P(4, d) \equiv -8 < 0$ for all $d \ge 4$ and $P(k, k) \equiv -8 < 0$ for all $k \ge 4$, so $\mu_1 < 0$ in those exact regimes: $p_1$ must be strictly positive, the primal box constraints $p_\ell \ge 0$ are strictly inactive, and the unconstrained water-filling solution $\sigma_{\mathrm{wf}}$ is globally optimal!
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_four_metric_collapse_dichotomy.png}
+  \caption{\textbf{The Exact $(4,2)$ vs.\ $k \ge 5$ Four-Metric Collapse Dichotomy (Theorem~\ref{thm:hs_dichotomy}).}
+  \textbf{(a)} Hilbert--Schmidt optimal intermediate weight $p_1^{\mathrm{HS}}(d,k,2)$: at $(4,2)$, interior water-filling stays strictly positive ($p_1^{\mathrm{HS}} > 0$) for all $d \ge 4$; for every $k \ge 5$, $p_1^{\mathrm{HS}}$ drops discontinuously from the boundary $d = k$ to identically $0$ for all $d \ge k + 1$, certified globally by $P(5+u,6+u+v) \ge 36 > 0$.
+  \textbf{(b)} Ratio $\dist_{\mathrm{HS}}^2 / \dist_{\mathrm{WF}}^2$: identically $1$ at $(4,2)$ and on $d = k$, and strictly $> 1$ throughout the four-metric collapse regime $k \ge 5, d \ge k + 1$.}
+  \label{fig:hs_dichotomy}
+\end{figure}
+
+\section{Exact Numerical Benchmarks and Five-Layer Verification Architecture}
+\label{sec:benchmarks}
+
+Table~\ref{tab:benchmarks} gathers exact rational benchmark values across all four theorems, illustrating the cut-reversal tie at $(d,k)=(8,4)$, the $(4,2)$ water-filling exception vs.\ $(5,2)$ four-metric collapse, and the $r = 3, 4$ channel transitions at $k - r \ge 5$.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \caption{Exact rational benchmarks across Theorems~\ref{thm:racah_duality}--\ref{thm:hs_dichotomy} (all verified in exact $\Q$ in Layer~1 Check~\texttt{C16} and Lean theorems \texttt{t30}--\texttt{t35}).}
+  \label{tab:benchmarks}
+  \begin{tabular}{@{}cccccccl@{}}
+    \toprule
+    $(d, k, r)$ & $d_0 = \binom{d}{k}$ & $\Neg_r(\rho_{\mathrm{iso}})$ & $p_0^{\max}(d,k,r)$ & Active $\ell$ & Active $j$ & $\dist_{\mathrm{HS}}^2$ & Regime / Phenomenon \\
+    \midrule
+    $(2, 2, 1)$ & $1$ & $1/2$ & $1/2$ & $\{0,1\}$ & $\{1\}$ & $1/3$ & 2-qubit singlet ($d=k$) \\
+    $(6, 4, 1)$ & $15$ & $3/4$ & $1/4$ & $\{0,1\}$ & $\{1\}$ & $3/70$ & $r=1$ universal $1/k$ \\
+    $(6, 4, 2)$ & $15$ & $7/6$ & $2/9$ & $\{0,2\}$ & $\{1\}$ & $7/152$ & $(4,2)$ interior WF ($p_1^{\mathrm{HS}} > 0$) \\
+    $(8, 4, 2)$ & $70$ & $3/4$ & $1/4$ & $\{0,2\}$ & $\{1\}$ & $1/103$ & Cut-reversal tie $d=k(k-2)$ \\
+    $(9, 4, 2)$ & $126$ & $40/63$ & $7/27$ & $\{0,2\}$ & $\{1\}$ & $5/931$ & Cut-reversed ($p_0(r=2) > 1/4$) \\
+    $(6, 5, 2)$ & $6$ & $14/5$ & $1/8$ & $\{0,2\}$ & $\{1\}$ & $21/160$ & 4-metric collapse ($p_1^{\mathrm{HS}} \equiv 0$) \\
+    $(6, 6, 3)$ & $1$ & $19/2$ & $1/20$ & $\{0,2,3\}$ & $\{1,3\}$ & $19/21$ & Pure Slater ($d=k$) \\
+    $(8, 6, 3)$ & $28$ & $31/8$ & $5/59$ & $\{0,3\}$ & $\{1\}$ & --- & $r=3$, $k-r=3$ (2-irrep) \\
+    $(20, 8, 3)$ & $125970$ & --- & $1/11$ & $\{0,3\}$ & $\{1\}$ & --- & $k-r=5$ exact tie ($d=r+17$) \\
+    $(21, 8, 3)$ & $203490$ & --- & $23/248$ & $\{0,1,3\}$ & $\{1,3\}$ & --- & $k-r=5$ $j=3$ jump ($d_c=21$) \\
+    $(28, 8, 3)$ & $3108105$ & --- & $13/128$ & $\{0,1,3\}$ & $\{1,3\}$ & --- & $r=3$ 3-irrep phase ($\to 1/8$) \\
+    $(15, 9, 3)$ & $5005$ & --- & $1/21$ & $\{0,3\}$ & $\{1\}$ & --- & $k-r=6$ exact tie ($d=15$) \\
+    $(16, 9, 3)$ & $11440$ & --- & $103/2037$ & $\{0,1,3\}$ & $\{1,3\}$ & --- & $k-r=6$ $j=3$ jump ($d_c=16$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Every analytical claim, matrix identity, phase threshold, and benchmark in this work is independently verified across five distinct software and formal layers in the companion MIT-licensed repository:
+\begin{center}
+  \small\url{https://github.com/lluiseriksson/boson-fermion-racah-partial-transpose-duality}
+\end{center}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Layer 1 (AST-Pure Exact-$\Q/\Z$ Verifier):} The script \texttt{verify\_boson\_fermion\_racah\_duality.py} executes 16 comprehensive checks (\texttt{C01}--\texttt{C16}) with zero floating-point literals, zero \texttt{float}/\texttt{complex} calls, and zero \texttt{ast.Div} operators: exact full-matrix operator verification of $E^{T_A} = F^\dagger F$ and $\binom{k}{r} P_{\Lambda^k}^{T_A} = \sum \frac{(-1)^j}{(j!)^2}(F^\dagger)^j F^j$ (\texttt{C02}), exact full-matrix Lagrange projector verification of $Q_\ell^{T_A} = \sum_j M_{j,\ell}^{\mathrm{ferm}} \Pi_j$ (\texttt{C03}), 150 fermionic + 96 bosonic $d \mapsto -d$ exact Racah involution checks (\texttt{C04}), Pfaff--Saalsch\"utz unique PPT-irrep duality (\texttt{C05}), exact negativity and minimax depolarization checks (\texttt{C06}--\texttt{C07}), exact vertex-enumeration LP proofs over $\Q$ across $r=1,2,3,4$ (\texttt{C08}--\texttt{C11}), and exact KKT / shifted-cubic four-metric collapse verification (\texttt{C12}--\texttt{C16}).
+  \item \textbf{Layer 2 (Zero-Import Constructive Lean~4.36.0, \texttt{lean/BosonFermionRacahPT.lean}):} 36 self-contained theorems (\texttt{t01}--\texttt{t36}) compiling cleanly with \texttt{-DwarningAsError=true}, zero \texttt{import}, zero \texttt{sorryAx}, and zero \texttt{Classical.choice}, formalizing the shifted cubic positivity $P(5+u, 6+u+v) \ge 36$, the $(4,2)$ and $d=k$ boundary identities $P \equiv -8$, the universal critical line $Q_{r+5,r}(d) = 6(d-r)(d-r-17)$, the complete $r=3$ linear factorization and dual slacks, spectral monotonicity, and exact benchmark identities.
+  \item \textbf{Layer 3 (Adversarial \texttt{pytest} Suite, \texttt{tests/test\_adversarial.py}):} Independent numerical eigensolvers for both fermionic and bosonic full matrices, randomized states $\rho \in \mathcal{D}(\Lambda^k(\C^d))$ verifying the universal No-PPT bounds, independent SciPy \texttt{SLSQP} QP and \texttt{HiGHS} LP verification, and automated Lean source integrity audits.
+  \item \textbf{Layer 4 (Publication Figures, \texttt{scripts/generate\_figures.py}):} Reproducibly generates Figures~\ref{fig:cut_and_channel}--\ref{fig:hs_dichotomy} at 300~DPI using STIX typography.
+  \item \textbf{Layer 5 (Reproducible LaTeX Source, \texttt{paper/main.tex}):} Compiles cleanly with zero overfull boxes and zero warnings.
+\end{enumerate}
+
+\section{Open Problems for Future Research}
+\label{sec:open_problems}
+
+\begin{openproblem}[Complete All-$r$ Phase Hierarchy of $p_0^{\max}(d, k, r)$]
+For $r \ge 4$, exact rational LP computations reveal both a low-dimension boundary phase at $d = k + 1$ (active irreps $\{0, 3, 4\}$) and the $j = 3$ channel transition for $k - r \ge 5$ (active irreps $\{0, 1, 4\}$, e.g.\ $d_c = 22$ at $(4,9)$).
+For still larger $k - r$, the $j = 5$ channel overtakes $j = 3$ when $\binom{k-r}{5} > \binom{k-r}{3}$, i.e., $k - r \ge 8$.
+Determine the exact closed-form asymptotic overlap $\lim_{d\to\infty} p_0^{\max}(d, k, r)$ for general $(k, r)$ and characterize the complete cascade of $\mathfrak{su}(2)$ odd-channel transitions $j = 1 \to 3 \to 5 \to \cdots$.
+\end{openproblem}
+
+\begin{openproblem}[Exact Boson--Fermion Duality for All-Cut PPT Balls and Multiplicative $E_{\mathrm{R,PPT}}$ Additivity]
+In~\cite{Eriksson2026C34}, the largest $\mathrm{U}(d)$-invariant PPT ball centered at $\rho_{\mathrm{iso}}(\Sym^k(\C^d))$ obeys exact $\mathcal{O}(d^{-r})$ radical laws certified by exact-$\Q$ sum-of-squares Gram matrices.
+Does the $d \mapsto -d$ Racah duality of Theorem~\ref{thm:racah_duality}(iii) map the bosonic PPT ball around $\ell = 0$ directly onto a dual fermionic PPT ball centered at the unique PPT irrep $V_{(2^r, 1^{k-2r})}$ ($\ell = r$), and does $\ER(\rho_{\mathrm{iso}}(\Lambda^k)^{\otimes n}; r)$ remain strictly additive under tensor powers for $r \ge 2$?
+\end{openproblem}
+
+\begin{openproblem}[Hilbert--Schmidt Four-Metric Collapse Classification for $r \ge 3$]
+Theorem~\ref{thm:hs_dichotomy} completely classifies the Hilbert--Schmidt PPT projection at $r = 2$: interior water-filling holds iff $(k,r) = (4,2)$ or $d = k$, and four-metric collapse holds for all $k \ge 5, d \ge k + 1$.
+For $r = 3$, identify the exact region of $(d, k)$ where the LP-optimal state $\sigma^*(d,k,3)$ from~\eqref{eq:p0_r3_complete} simultaneously minimizes $\dist_{\mathrm{HS}}(\rho_{\mathrm{iso}}(\Lambda^k), \PPT_3)$ and determine whether a finite set of interior water-filling exceptions analogous to $(4,2)$ persists for $r \ge 3$.
+\end{openproblem}
+
+\appendix
+\section{Standalone Exact-\texorpdfstring{$\Q$}{Q} Primal--Dual Certificates for the \texorpdfstring{$k - r \ge 5$}{k - r >= 5} Phase Transition}
+\label{app:certs}
+
+To render every critical transition claim in Theorem~\ref{thm:ppt_collapse} standalone-verifiable directly from this manuscript without external code execution, Table~\ref{tab:certs} records exact rational primal vectors $p^* = (p_0^*, \dots, p_r^*)$ and dual certificates $u^* = (u_0^*, \dots, u_r^*)$ solving~\eqref{eq:p0_lp} at the critical $j = 3$ transition points $(r,k,d) = (3,8,20)$, $(3,8,21)$, $(3,8,28)$, $(3,9,15)$, and $(3,9,16)$.
+For any entry in Table~\ref{tab:certs}, primal optimality is verified by checking:
+(a) $p_\ell^* \ge 0$ and $\sum_{\ell=0}^r p_\ell^* = 1$;
+(b) $y_j^* = \sum_{\ell=0}^r (M_{j,\ell}^{\mathrm{ferm}}/d_\ell) p_\ell^* \ge 0$ for all $j \in \{0,\dots,r\}$ (with $y_j^* = 0$ on active $j$);
+(c) $u_j^* \ge 0$ and dual slack $s_\ell^* = p_0^* - \sum_{j=0}^r u_j^* (M_{j,\ell}^{\mathrm{ferm}}/d_\ell) - \delta_{\ell,0} \ge 0$ for all $\ell \in \{0,\dots,r\}$ (with $s_\ell^* = 0$ on active $\ell$).
+Because strong LP duality holds ($p_0^* = \lambda^*$), these finite rational vectors constitute machine-independent mathematical proofs of global optimality.
+
+\begin{table}[ht]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Exact rational primal distributions $p^*$ and dual multipliers $(u_1^*, u_3^*)$ for the critical $k - r \ge 5$ transition points ($r=3$: $k = 8$ at $d = 20, 21, 28$ and $k = 9$ at $d = 15, 16$; $r=4$: $k = 9$ at $d = 21, 22$). All entries satisfy exact primal feasibility, dual feasibility, and complementary slackness.}
+  \label{tab:certs}
+  \begin{tabular}{@{}ccccccc@{}}
+    \toprule
+    $(r, k, d)$ & Phase & $p_0^*$ & $p_1^*$ & $p_r^*$ & $u_1^*$ & $u_3^*$ \\
+    \midrule
+    $(3, 8, 20)$ & Tie ($d=r+17$) & $1/11$ & $0$ & $10/11$ & --- & $0$ \\
+    $(3, 8, 21)$ & 3-irrep ($d_c=21$) & $23/248$ & $1/248$ & $28/31$ & $13057275/31$ & $983535/124$ \\
+    $(3, 8, 28)$ & 3-irrep ($d > d_c$) & $13/128$ & $3/128$ & $7/8$ & --- & $>0$ \\
+    $(3, 9, 15)$ & Tie ($Q_{9,3}=0$) & $1/21$ & $0$ & $20/21$ & --- & $0$ \\
+    $(3, 9, 16)$ & 3-irrep ($d_c=16$) & $103/2037$ & $2/291$ & $640/679$ & $7001280/97$ & $812240/291$ \\
+    $(4, 9, 21)$ & Tie ($d=r+17$) & $4/59$ & $0$ & $55/59$ & --- & $0$ \\
+    $(4, 9, 22)$ & 3-irrep ($d_c=22$) & $28883/412983$ & $1564/412983$ & $42504/45887$ & $255469937800/137661$ & $7942678205/137661$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\medskip
+\noindent\textbf{Explicit Closed-Form Primal Vector for $r = 3$, $k \ge 8$, $d > \frac{(k-3)(k-4)}{k-7}$:}
+For all $k \ge 8$ and $d > \frac{(k-3)(k-4)}{k-7}$, the exact primal optimizer on active basis $\ell \in \{0, 1, 3\}$ is
+\begin{align*}
+  p_0^* &= \frac{3\bigl((3k - 14)d - 3(k - 2)(k - 4)\bigr)}{k(k - 2)\bigl((2k - 11)d - 3(k - 4)\bigr)},
+  &
+  p_1^* &= \frac{3\bigl((k - 7)d - (k - 3)(k - 4)\bigr)}{k\bigl((2k - 11)d - 3(k - 4)\bigr)}, \\
+  p_2^* &= 0,
+  &
+  p_3^* &= \frac{2d(k - 5)(k - 4)}{(k - 2)\bigl((2k - 11)d - 3(k - 4)\bigr)}.
+\end{align*}
+One checks directly that $p_0^* + p_1^* + p_3^* \equiv 1$ identically as a rational function of $(d, k)$, and that $p_1^* = 0$ precisely at the critical threshold $d = \frac{(k-3)(k-4)}{k-7}$ where $p_0^*$ joins continuously with the two-irrep formula $\frac{(d-k+2)(d-k+3)}{(k-2)(d^2 - d + k - 3)}$.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

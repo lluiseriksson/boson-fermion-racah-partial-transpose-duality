@@ -1,0 +1,194 @@
+{
+  "airr_id": "ARR-2026-4BE8FD7SB68DC9Q1",
+  "checks_passed": 16,
+  "checks_total": 16,
+  "results": {
+    "C01_ast_purity": {
+      "details": {
+        "ast_div_ops": 0,
+        "float_complex_calls": 0,
+        "float_literals": 0
+      },
+      "status": "PASS"
+    },
+    "C02_exact_su2_operator_identities": {
+      "details": {
+        "cases": [
+          {
+            "d": 4,
+            "dim": 16,
+            "k": 2,
+            "r": 1
+          },
+          {
+            "d": 4,
+            "dim": 36,
+            "k": 4,
+            "r": 2
+          },
+          {
+            "d": 5,
+            "dim": 50,
+            "k": 3,
+            "r": 1
+          },
+          {
+            "d": 5,
+            "dim": 100,
+            "k": 4,
+            "r": 2
+          },
+          {
+            "d": 5,
+            "dim": 100,
+            "k": 5,
+            "r": 2
+          }
+        ],
+        "cases_verified": 5
+      },
+      "status": "PASS"
+    },
+    "C03_exact_matrix_racah_projectors": {
+      "details": {
+        "projectors_verified_exact_full_matrix": 11
+      },
+      "status": "PASS"
+    },
+    "C04_racah_involution_and_boson_fermion_duality": {
+      "details": {
+        "bosonic_dual_triples_verified": 96,
+        "fermionic_triples_verified": 150
+      },
+      "status": "PASS"
+    },
+    "C05_pfaff_saalschutz_unique_ppt_irrep_duality": {
+      "details": {
+        "bosonic_unique_ppt_checked": 80,
+        "fermionic_unique_ppt_checked": 125
+      },
+      "status": "PASS"
+    },
+    "C06_exact_negativity_closed_forms": {
+      "details": {
+        "dk_pure_slater_pairs": 30,
+        "r1_negativity_pairs": 210
+      },
+      "status": "PASS"
+    },
+    "C07_minimax_eigenvalue_and_depolarization": {
+      "details": {
+        "triples_verified": 200
+      },
+      "status": "PASS"
+    },
+    "C08_exact_r1_and_r2_lp_laws": {
+      "details": {
+        "r1_pairs_verified": 80,
+        "r2_pairs_verified": 96
+      },
+      "status": "PASS"
+    },
+    "C09_cut_reversal_threshold": {
+      "details": {
+        "cut_reversal_points_verified": 55
+      },
+      "status": "PASS"
+    },
+    "C10_r3_complete_classification_and_k_minus_r_5": {
+      "details": {
+        "r3_all_phase_points_verified": 110,
+        "r4_k9_d21_p0": "4/59",
+        "r4_k9_d22_p0": "28883/412983"
+      },
+      "status": "PASS"
+    },
+    "C11_zero_D1_Dinfty_gap_collapse": {
+      "details": {
+        "collapse_triples_verified": 21
+      },
+      "status": "PASS"
+    },
+    "C12_exact_4_2_water_filling_exception": {
+      "details": {
+        "d_values_verified": 21,
+        "hs_sq_d6_k4_r2": "7/152"
+      },
+      "status": "PASS"
+    },
+    "C13_shifted_cubic_positivity_and_kkt_identity": {
+      "details": {
+        "shifted_cubic_and_kkt_pairs_verified": 144
+      },
+      "status": "PASS"
+    },
+    "C14_four_metric_collapse_exact_kkt_and_hs": {
+      "details": {
+        "four_metric_collapse_pairs_verified": 54
+      },
+      "status": "PASS"
+    },
+    "C15_dk_exact_water_filling_and_r1_hs": {
+      "details": {
+        "dk_exact_wf_pairs": 25,
+        "r1_hs_pairs": 100
+      },
+      "status": "PASS"
+    },
+    "C16_table_regression_and_manifest": {
+      "details": {
+        "benchmarks_passed": 27,
+        "cert_3_8_21_p": [
+          "23/248",
+          "1/248",
+          "0",
+          "28/31"
+        ],
+        "cert_3_8_21_u": [
+          "0",
+          "13057275/31",
+          "0",
+          "983535/124"
+        ],
+        "cert_3_9_16_p": [
+          "103/2037",
+          "2/291",
+          "0",
+          "640/679"
+        ],
+        "cert_3_9_16_u": [
+          "0",
+          "7001280/97",
+          "0",
+          "812240/291"
+        ],
+        "cert_4_9_22_p": [
+          "28883/412983",
+          "1564/412983",
+          "0",
+          "0",
+          "42504/45887"
+        ],
+        "cert_4_9_22_u": [
+          "0",
+          "255469937800/137661",
+          "0",
+          "7942678205/137661",
+          "0"
+        ],
+        "r4_k9_d21_exact": "4/59",
+        "r4_k9_d22_exact": "28883/412983"
+      },
+      "status": "PASS"
+    }
+  },
+  "sha256": {
+    "lean/BosonFermionRacahPT.lean": "00545215fd7f665d1c0d3675651748f0ac282e888b90a976eeec2d8cf7d96c8d",
+    "paper/main.tex": "797206a2a5af3c7c1aaa9111bfac22921af5adcb31ef2ab277c9a7f76cef4704",
+    "paper/references.bib": "faf1d5e6218a43b13e0b2aeba188cbb36d06eb09a3a0c631bf580164b4e63be6",
+    "scripts/generate_figures.py": "a89b37fd9e68ea78744678150228533ce9f900848b3448b6846c77311d3cc593",
+    "tests/test_adversarial.py": "90fd5687647c3136e57b1a9078a226b92325635a8f6a07365150efcbe3846d01",
+    "verify_boson_fermion_racah_duality.py": "e9a585b95da51529d51db8f46d50aff2763de241918af4ebbc3126457fd5ffdf"
+  },
+  "version": "v1"
+}
