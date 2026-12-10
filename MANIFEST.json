@@ -184,7 +184,7 @@
   },
   "sha256": {
     "lean/BosonFermionRacahPT.lean": "00545215fd7f665d1c0d3675651748f0ac282e888b90a976eeec2d8cf7d96c8d",
-    "paper/main.tex": "d2bbb0453d41cc33ec234beac98cc794af9d1c603d41df41f5ff18d848e485dc",
+    "paper/main.tex": "99d86198654526f59e2cce76838b70b5deef2c06ebf5613eee45898b37ad1ea0",
     "paper/references.bib": "faf1d5e6218a43b13e0b2aeba188cbb36d06eb09a3a0c631bf580164b4e63be6",
     "scripts/generate_figures.py": "a89b37fd9e68ea78744678150228533ce9f900848b3448b6846c77311d3cc593",
     "tests/test_adversarial.py": "90fd5687647c3136e57b1a9078a226b92325635a8f6a07365150efcbe3846d01",
